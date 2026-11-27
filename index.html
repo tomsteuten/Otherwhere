@@ -203,6 +203,14 @@ a.btn:visited{color:var(--teal-d)}
   .ticket .f b.pprint{display:block}
 }
 
+/* lost property */
+table.reg{width:100%;border-collapse:collapse;font-size:11px;background:#fff}
+table.reg th,table.reg td{border:1px solid var(--rule);padding:5px 6px;text-align:left;vertical-align:top}
+table.reg th{background:var(--beige-d);font-weight:bold;font-size:10px;text-transform:uppercase;letter-spacing:1px}
+table.reg td.ref{font-family:"Courier New",Courier,monospace;white-space:nowrap;font-weight:bold}
+table.reg td{position:relative}
+.collected{display:inline-block;margin-left:6px;border:2px solid #b3332a;color:#b3332a;font:bold 10px "Courier New",Courier,monospace;padding:0 4px;letter-spacing:1px;transform:rotate(-5deg)}
+
 /* footer */
 #foot{border-top:3px double var(--teal);background:var(--beige);padding:10px;font-size:10px;color:var(--grey);text-align:center;margin-top:14px}
 #foot .links a,#foot .links span{color:var(--link)}
@@ -882,6 +890,30 @@ function renderHomeAgain(){
   })();
 }
 
+
+/* ---------- Lost Property ---------- */
+function renderLost(){
+  var rows = [
+    ['017-A','One portable CD player. Disc still inside. Nobody remembers burning it.','discman'],
+    ['017-B','One brass key. Fits a back door that was painted shut in 2003.','key'],
+    ['017-C','One letter, sealed. Addressed in handwriting the recipient would know anywhere.','letter'],
+    ['017-D','One school jumper. Name tag unpicked, but carefully.'],
+    ['017-E','One Sunday afternoon, mostly intact. Smells of cut grass.'],
+    ['017-F','One umbrella. It never rained.']
+  ];
+  if (REVISIT) rows.unshift(['017-G','One life, held as left. Owner currently travelling. Please do not disturb.']);
+  var mine = S.booked ? S.keepsake : null;
+  var h = img('lostproperty.jpg','Lost property shelves')+
+    '<div class="pad"><h1>Lost Property Register</h1>'+
+    '<p>The following items were left behind on recent journeys. If something belongs to you, please contact our office during business hours.</p>'+
+    '<table class="reg"><tr><th>Ref</th><th>Item</th></tr>'+
+    rows.map(function(r){
+      return '<tr><td class="ref">'+r[0]+'</td><td>'+r[1]+(r[2] && r[2] === mine ? ' <span class="collected">COLLECTED</span>' : '')+'</td></tr>';
+    }).join('')+
+    '</table><p class="small grey" style="margin-top:8px">Unclaimed items are held indefinitely. Most owners never notice anything is missing.</p></div>';
+  $main.innerHTML = h;
+}
+
 /* ---------- router ---------- */
 function route(){
   var hash = (location.hash || '#home').slice(1);
@@ -892,6 +924,7 @@ function route(){
     case 'sum': case 'nbh': case 'stn': renderDest(page, parts[1] === 'review'); break;
     case 'booked': renderBooked(); break;
     case 'home-again': renderHomeAgain(); break;
+    case 'lost': renderLost(); break;
     case 'quiz': quizPicks = []; renderQuiz(parts[1] === 'review'); break;
     default: renderHome();
   }
