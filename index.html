@@ -275,7 +275,31 @@ table.reg td{position:relative}
 .postcard{margin:10px;background:#fffaf0;border:1px solid #c9bb98;box-shadow:2px 2px 0 rgba(0,0,0,.15);padding:10px;position:relative;transform:rotate(-1deg)}
 .postcard .pstamp{float:right;width:38px;height:46px;border:2px dotted #b3332a;margin:0 0 6px 8px}
 .postcard .pdate{font-size:10px;color:var(--grey);margin:0 0 6px}
-.postcard p.msg{font-family:"Comic Sans MS","Bradley Hand","Segoe Print",cursive;font-size:13px;color:#2b3d6b;line-height:1.5}
+.postcard p.msg,.hand{font-family:"Comic Sans MS","Bradley Hand","Segoe Print",cursive;font-size:13px;color:#2b3d6b;line-height:1.5}
+
+/* staff intranet */
+body.staff{background:#a8a8a8}
+body.staff #mast,body.staff #navbar,body.staff #foot{display:none}
+body.staff #wrap{background:#c0c0c0;border-color:#808080}
+.intranet{font:15px/1.4 "Times New Roman",Times,serif;color:#000;padding:10px}
+.intranet h1{font:bold 19px "Times New Roman",Times,serif;color:#000;margin:4px 0 2px;letter-spacing:1px}
+.intranet h2{font:bold 16px "Times New Roman",Times,serif;color:#000;margin:10px 0 6px}
+.intranet hr{border:0;border-top:2px groove #eee;margin:8px 0}
+.intranet a{color:#00e}
+.intranet input{font:15px "Times New Roman",Times,serif;border:2px inset #eee;padding:2px 4px;width:140px}
+.intranet button{font:14px "Times New Roman",Times,serif;background:#c0c0c0;border:2px outset #eee;padding:2px 10px;cursor:pointer}
+.intranet button:active{border-style:inset}
+.intranet .tabs{display:flex;flex-wrap:wrap;gap:3px;margin:8px 0 0}
+.intranet .tabs a{background:#d4d0c8;border:2px outset #eee;border-bottom:0;padding:3px 8px;color:#000;text-decoration:none;font-size:14px}
+.intranet .tabs a.on{background:#fff;font-weight:bold}
+.intranet .panel{background:#fff;border:2px inset #eee;padding:8px 10px}
+.intranet ul{margin:0;padding-left:20px}
+.intranet li{margin:0 0 8px}
+.intranet table{width:100%;border-collapse:collapse;background:#fff}
+.intranet td,.intranet th{border:1px solid #808080;padding:4px 6px;text-align:left;vertical-align:top}
+.intranet th{background:#d4d0c8}
+.intranet td.k{font-weight:bold;width:34%;background:#eee}
+.intranet .denied{color:#c00;margin:8px 0 0}
 
 /* footer */
 #foot{border-top:3px double var(--teal);background:var(--beige);padding:10px;font-size:10px;color:var(--grey);text-align:center;margin-top:14px}
@@ -1405,6 +1429,67 @@ function renderRoom17(){
 }
 
 
+/* ---------- staff intranet (LORE.md section 9, deep end level 3) ---------- */
+var STAFF_TABS = [['noticeboard','Noticeboard'],['memos','Memos'],['account','Account 0017'],['staff','Staff']];
+function renderStaff(tab){
+  var h = '<div class="intranet"><h1>OTHERWHERE STAFF ONLY &middot; Authorised personnel.</h1><hr>';
+  if (!S.staffUnlocked){
+    // TODO: LORE.md gives no label for the login button; "Submit" is used.
+    h += '<p><label for="acct">Account number</label><br><input id="acct" inputmode="numeric" autocomplete="off"> <button id="acctgo">Submit</button></p>'+
+      '<p class="denied" id="denied" aria-live="polite"></p></div>';
+    $main.innerHTML = h;
+    var input = document.getElementById('acct');
+    var tryIt = function(){
+      var v = input.value.replace(/\s+/g,'');
+      if (v === '0017' || v === '017' || v === '17'){ S.staffUnlocked = 1; lsSet(); renderStaff(tab); return; }
+      document.getElementById('denied').innerHTML = 'Access denied. If you are a traveller, please return to <a href="#home">the homepage</a>.';
+    };
+    document.getElementById('acctgo').addEventListener('click', tryIt);
+    input.addEventListener('keydown', function(e){ if (e.key === 'Enter') tryIt(); });
+    return;
+  }
+  if (!STAFF_TABS.some(function(t){ return t[0] === tab; })) tab = 'noticeboard';
+  h += '<div class="tabs">'+STAFF_TABS.map(function(t){ return '<a href="#staff/'+t[0]+'"'+(t[0] === tab ? ' class="on"' : '')+'>'+t[1]+'</a>'; }).join('')+'</div><div class="panel">';
+  if (tab === 'noticeboard'){
+    h += '<h2>Noticeboard</h2><ul>'+[
+      'Morning tea Friday. Margaret\'s bringing lamingtons. Please stop asking which Margaret.',
+      'Reminder: never tell a traveller who paid. It upsets them, and it upsets the client more.',
+      'December stand-in roster is up. Several of you are standing in for yourselves. Please don\'t swap shifts.',
+      'Lost Property is full again. Unclaimed afternoons go on the back shelf.'
+    ].map(function(n){ return '<li>'+esc(n)+'</li>'; }).join('')+'</ul>';
+  } else if (tab === 'memos'){
+    h += '<h2>Memos</h2><ul>'+[
+      ['From Sales, re: extended stays.','Uptake on the pre-ticked box is up 40% since we moved it to checkout. Please don\'t call it a trap in front of travellers. It\'s a courtesy.'],
+      ['From Margaret, re: the 0017 account.','The client rang again, asking whether the traveller has booked yet. I told them what I tell all of them: the traveller decides. They cried a bit. I gave them a biscuit.'],
+      ['From Management, re: returns.','Every return journey is honoured, no exceptions. If a traveller wants to come home, the stand-in goes back to their own life. We are a travel agency, not a removalist.']
+    ].map(function(m){ return '<li><b>'+esc(m[0])+'</b> &ldquo;'+esc(m[1])+'&rdquo;</li>'; }).join('')+'</ul>';
+  } else if (tab === 'account'){
+    var rows = [
+      ['Client', S.name ? esc(initials(S.name)) : '[REDACTED]'],
+      ['Handwriting sample', '<span class="hand" style="font-size:15px;color:#2b3d6b">&ldquo;Please. I just want to see what it\'s like.&rdquo;</span>'],
+      ['Requested', 'Their Tuesdays. Their kitchen. The people who\'d notice.'],
+      ['Paid', 'In full, in advance.'],
+      ['Consultant notes', 'Client is from a harder line. Not a bad person, just had a rougher run. Keeps asking whether the traveller knows how lucky they are. I said probably not. Most don\'t.'],
+      ['Outcome', S.home ? 'Traveller declined. Client informed. Client said, &lsquo;Good. Someone should get to keep it.&rsquo; Refund issued.' : 'Pending.']];
+    h += '<h2>CLIENT FILE &middot; ACCOUNT 0017 &middot; Status: WAITING</h2><table>'+
+      rows.map(function(r){ return '<tr><td class="k">'+r[0]+'</td><td>'+r[1]+'</td></tr>'; }).join('')+'</table>';
+  } else {
+    var vacancy = 'Vacancy.'+(S.home ? ' Position withdrawn.' : REVISIT ? ' Starts soon.' : '');
+    h += '<h2>Staff</h2><table><tr><th>No.</th><th>Name</th><th>Why they stayed</th></tr>'+[
+      ['0003','Margaret','Came for a weekend in 1987. Liked the filing.'],
+      ['0009','Des','Missed my train on purpose. Still catch it most Christmases.'],
+      ['0011','Priya','I\'m the one who came back, then came back again.'],
+      ['0012','Col','Stand-in coordinator. Good with names. Better with faces.'],
+      ['0014','Bev','Lost Property. I find things people didn\'t know they\'d lost.'],
+      ['0015','Lenny','Started out as a client. Now I\'m the one who explains the box.'],
+      ['0017','&mdash;',vacancy]
+    ].map(function(r){ return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+esc(r[2])+'</td></tr>'; }).join('')+'</table>';
+  }
+  h += '</div></div>';
+  $main.innerHTML = h;
+}
+
+
 /* ---------- Lost Property ---------- */
 function renderLost(){
   var rows = [
@@ -1470,12 +1555,14 @@ function route(){
     case 'contact': renderContact(); break;
     case 'guestbook': renderGuestbook(); break;
     case 'room17': renderRoom17(); break;
+    case 'staff': renderStaff(parts[1]); break;
     case 'cancel': cancelBooking(); break;
     case 'quiz': quizPicks = []; renderQuiz(parts[1] === 'review'); break;
     default: renderHome();
   }
   renderFooter();
   document.body.classList.toggle('home', !!S.home);
+  document.body.classList.toggle('staff', page === 'staff');
 }
 window.addEventListener('hashchange', route);
 route();
