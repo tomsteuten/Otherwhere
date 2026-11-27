@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Otherwhere Travel Co.</title>
 <meta name="description" content="Otherwhere Travel Co. Est. 1987. Further than you'd think.">
+<!-- TODO (Margaret): fix the visitor counter. Ignore that, it's working. -->
+<!-- staff login moved to #staff. pw is the account number. don't write it down -->
+<!-- note to web guy: please stop adding a seventh person to the team photo -->
 <style>
 :root{
   --bg:#d8ceb6; --paper:#f7f1e3; --box:#fbf7ec; --beige:#ece2cb; --beige-d:#ddd0b1;
@@ -1394,6 +1397,14 @@ function renderGuestbook(){
 }
 
 
+/* ---------- hidden URLs (LORE.md section 9, deep end level 2) ---------- */
+function renderRoom17(){
+  $main.innerHTML = img('room-a.jpg','') +
+    '<div class="pad"><p class="serif" style="font-size:16px;color:var(--teal-d);margin-top:8px">'+
+    (REVISIT ? 'Your room was used while you were away. It\'s been cleaned.' : 'Your room is ready whenever you are.')+'</p></div>';
+}
+
+
 /* ---------- Lost Property ---------- */
 function renderLost(){
   var rows = [
@@ -1458,6 +1469,7 @@ function route(){
     case 'privacy': renderPrivacy(); break;
     case 'contact': renderContact(); break;
     case 'guestbook': renderGuestbook(); break;
+    case 'room17': renderRoom17(); break;
     case 'cancel': cancelBooking(); break;
     case 'quiz': quizPicks = []; renderQuiz(parts[1] === 'review'); break;
     default: renderHome();
