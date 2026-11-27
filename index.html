@@ -228,6 +228,9 @@ table.reg td{position:relative}
   body{font-size:12px}
   h1{font-size:28px}
   .special .thumb{width:140px}
+  .office{width:30%}
+  .hero>.ph img{max-height:340px;object-fit:cover}
+  .teamimg{max-width:480px;margin:0 auto}
 }
 </style>
 </head>
@@ -331,7 +334,7 @@ function renderHome(){
 
   '<div class="box"><div class="bh">Meet our team</div><div class="bb">'+
     '<p>Every one of our consultants has travelled with us personally, so they know exactly where you\'re coming from.</p>'+
-    img(REVISIT ? 'team-b.jpg' : 'team-a.jpg','Our head office team')+
+    '<div class="teamimg">'+img(REVISIT ? 'team-b.jpg' : 'team-a.jpg','Our head office team')+'</div>'+
     '<p class="cap">Our head office team, Christmas 1998. (Margaret is the one waving.)'+
       (REVISIT ? ' Welcome to our newest consultant, no. 0017, who starts soon.' : '')+'</p>'+
   '</div></div>';
@@ -581,7 +584,10 @@ function renderDest(id, toReview){
   initGadget(id);
   if (toReview){
     var t2 = document.getElementById('t2');
-    setTimeout(function(){ t2.scrollIntoView(); }, 0);
+    // Re-anchor as images above it load, until the reader scrolls themselves.
+    var moved = false, stop = function(){ moved = true; };
+    window.addEventListener('touchstart', stop, {once:true}); window.addEventListener('wheel', stop, {once:true});
+    [0, 300, 800, 1500].forEach(function(ms){ setTimeout(function(){ if (!moved && document.body.contains(t2)) t2.scrollIntoView(); }, ms); });
   }
 }
 
