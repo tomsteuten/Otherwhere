@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Otherwhere Travel Co.</title>
+<meta name="description" content="Otherwhere Travel Co. Est. 1987. Further than you'd think.">
+<style>
+:root{
+  --bg:#d8ceb6; --paper:#f7f1e3; --box:#fbf7ec; --beige:#ece2cb; --beige-d:#ddd0b1;
+  --teal:#1e6b6b; --teal-d:#134a4a; --teal-l:#cfe1dc; --rule:#b8a985; --ink:#2a2a26;
+  --grey:#7b7465; --link:#1b4f86; --red:#b3332a;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:12px/1.5 Verdana,Geneva,Tahoma,sans-serif}
+#wrap{max-width:760px;margin:0 auto;background:var(--paper);border-left:1px solid var(--rule);border-right:1px solid var(--rule);min-height:100vh}
+h1,h2,h3,.serif{font-family:Georgia,"Times New Roman",Times,serif;font-weight:normal;color:var(--teal-d)}
+h1{font-size:24px;line-height:1.2;margin:10px 0 6px}
+h2{font-size:17px;margin:0 0 6px}
+h3{font-size:14px;margin:0 0 4px}
+p{margin:0 0 8px}
+a{color:var(--link)}
+a:visited{color:#5b3f7a}
+img{display:block;max-width:100%}
+.small{font-size:10px}
+.grey{color:var(--grey)}
+.center{text-align:center}
+
+/* masthead */
+#mast{border-bottom:3px double var(--teal);background:var(--beige);padding:8px 10px 6px}
+#mast a{text-decoration:none;color:inherit}
+.logo{font-family:Georgia,"Times New Roman",serif;font-size:21px;letter-spacing:2px;color:var(--teal-d);line-height:1.1}
+.strap{font-size:10px;color:var(--grey);margin-top:2px}
+#navbar{background:var(--teal);color:#fff;font-size:10px;padding:3px 10px;letter-spacing:1px;text-transform:uppercase}
+#navbar a{color:#fff;text-decoration:none}
+#navbar a:hover{text-decoration:underline}
+
+/* layout pieces */
+.pad{padding:8px 10px}
+.box{border:1px solid var(--rule);background:var(--box);margin:10px}
+.box>.bh{background:var(--teal);color:#fff;font-family:Georgia,"Times New Roman",serif;font-size:14px;padding:3px 7px;border-bottom:1px solid var(--teal-d)}
+.box>.bb{padding:8px}
+.cols{display:table;width:100%;border-collapse:collapse}
+.cols>div{display:table-cell;vertical-align:top}
+ul.ticks{margin:0;padding:0 0 0 16px}
+ul.ticks li{margin:0 0 3px}
+hr.rule{border:0;border-top:1px solid var(--rule);margin:10px}
+
+/* buttons */
+.btn{display:inline-block;font:bold 12px Verdana,Geneva,sans-serif;color:var(--teal-d);background:var(--beige);border:2px outset #f3ecda;padding:5px 12px;cursor:pointer;text-decoration:none;border-radius:0}
+.btn:active{border-style:inset}
+a.btn:visited{color:var(--teal-d)}
+.btn.big{font-size:13px;padding:7px 14px;background:#e9dcb9}
+.btn[disabled]{color:var(--grey);cursor:default}
+.linkbtn{background:none;border:0;padding:0;font:inherit;color:var(--link);text-decoration:underline;cursor:pointer}
+
+/* image placeholders */
+.ph{position:relative;background:var(--beige);border:1px solid var(--rule)}
+.ph img{width:100%;height:auto}
+.ph.missing{aspect-ratio:4/3}
+.ph.missing.r32{aspect-ratio:3/2}
+.ph.missing img{display:none}
+.ph.missing::after{content:attr(data-f);position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;font-size:10px;color:#9a917e;font-family:Verdana,sans-serif}
+.cap{font-size:10px;color:var(--grey);font-style:italic;margin:3px 0 0}
+
+/* homepage */
+.hero h1{margin-top:8px}
+.welcome{font-family:Georgia,"Times New Roman",serif;font-style:italic;color:var(--teal);font-size:13px;margin:8px 0 0}
+.special{border-top:1px dotted var(--rule);padding:7px 0;display:table;width:100%}
+.special:first-child{border-top:0;padding-top:0}
+.special>div{display:table-cell;vertical-align:top}
+.special .thumb{width:96px;padding-right:8px}
+.special .price{color:var(--red);font-weight:bold}
+.stars{color:#b8860b;letter-spacing:1px}
+.review{font-family:Georgia,"Times New Roman",serif;font-size:14px;font-style:italic}
+.office{float:right;width:42%;margin:0 0 6px 8px}
+
+/* quiz */
+.quiz .prog{font-size:10px;color:var(--grey);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px}
+.quiz .bar{height:6px;border:1px solid var(--rule);background:#fff;margin:0 0 10px}
+.quiz .bar i{display:block;height:100%;background:var(--teal)}
+.quiz .helper{font-size:11px;color:var(--grey);font-style:italic;margin:-2px 0 8px}
+.quiz .ans{display:block;width:100%;text-align:left;margin:0 0 6px;font:12px Verdana,Geneva,sans-serif;color:var(--ink);background:#fff;border:1px solid var(--rule);padding:8px 8px 8px 30px;cursor:pointer;position:relative}
+.quiz .ans:hover,.quiz .ans:focus{background:var(--teal-l);border-color:var(--teal)}
+.quiz .ans b{position:absolute;left:8px;top:8px;color:var(--teal);font-family:Georgia,serif}
+.note{border:1px solid var(--rule);background:#fff5d6;padding:6px 8px;margin:0 0 10px;font-size:11px}
+
+/* destination pages */
+.results{background:var(--teal-l);border-bottom:1px solid var(--rule);padding:6px 10px;font-family:Georgia,"Times New Roman",serif;color:var(--teal-d);font-size:13px}
+.results p{margin:0}
+.results p+p{font-size:12px;font-style:italic;margin-top:3px}
+.dest .sub{font-family:Georgia,"Times New Roman",serif;font-style:italic;color:var(--grey);font-size:14px;margin:0 0 8px}
+.hl ol{margin:6px 0 0;padding-left:20px}
+.hl li{margin:0 0 5px}
+.hl .pic{margin-bottom:6px}
+.testi{border-top:1px dotted var(--rule);padding:8px 0}
+.testi:first-child{border-top:0;padding-top:0}
+.testi q{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:13px;quotes:"\201C" "\201D"}
+.testi .sig{color:var(--grey);margin:3px 0 0}
+.fine{font-size:10px;line-height:1.45;color:#5d574b}
+.fine .pic{float:right;width:38%;margin:0 0 4px 8px}
+.upsell{border:1px dashed var(--teal);background:#fff;margin:10px;padding:7px 8px;font-size:11px}
+.upsell label{display:block;cursor:pointer;padding-left:22px;position:relative}
+.upsell input{position:absolute;left:0;top:0;margin:1px 0 0;width:15px;height:15px;accent-color:var(--teal)}
+.booknow{margin:10px;text-align:center}
+.booknow .btn{min-width:60%}
+
+/* gadgets */
+.gbtns{margin:6px 0 0;display:flex;flex-wrap:wrap;gap:4px}
+.gbtns .btn{font-size:11px;padding:4px 7px;flex:1 1 auto}
+.camtitle{font-size:11px;margin:0 0 5px}
+.camtitle b{color:var(--red)}
+.cam{position:relative;border:2px inset #999;background:#000}
+.cam .ph{border:0}
+.cam .ph.missing{aspect-ratio:4/3}
+.cam .ov{position:absolute;font:bold 11px "Courier New",Courier,monospace;color:#ffef7a;text-shadow:1px 1px 0 #000;pointer-events:none}
+.cam .live{left:6px;top:5px}
+.cam .ts{right:6px;bottom:5px}
+.cam .loading{position:absolute;inset:0;background:#0b0b0b;color:#cfcfcf;font:12px "Courier New",Courier,monospace;display:none;align-items:center;justify-content:center}
+.cam.isloading .loading{display:flex;animation:blink .18s steps(2) infinite}
+@keyframes blink{50%{opacity:.35}}
+.map{border:1px solid #a89870;background:#f4ead0}
+.map svg{display:block;width:100%;height:auto}
+.board{background:#161616;border:3px solid #3a3a3a;padding:6px 5px;color:#f1d36b;font-family:"Courier New",Courier,monospace;overflow:hidden}
+.board .hd{font-size:9px;color:#9a9a9a;letter-spacing:1px;display:flex;gap:6px;margin:0 0 4px}
+.brow{border-top:1px solid #333;padding:4px 0;display:flex;flex-wrap:wrap;gap:3px 6px;align-items:center}
+.brow .grp{display:flex;gap:1px}
+.brow .dst{flex:1 1 100%;order:3}
+.flap{display:inline-block;width:10px;height:16px;line-height:16px;text-align:center;font-size:12px;font-weight:bold;background:#262626;border-radius:0;position:relative;color:#f6dc78}
+.flap::after{content:"";position:absolute;left:0;right:0;top:50%;border-top:1px solid #0a0a0a}
+.flap.go{animation:flip .09s linear}
+@keyframes flip{0%{transform:scaleY(1)}50%{transform:scaleY(.1)}100%{transform:scaleY(1)}}
+.brow .lbl{font-size:9px;color:#888}
+.boardnote{font-size:10px;font-style:italic;color:var(--grey);margin:5px 0 0}
+@media (min-width:600px){
+  .brow{flex-wrap:nowrap}
+  .brow .dst{flex:0 0 auto;order:0}
+  .flap{width:11px}
+}
+
+/* booking + boarding pass */
+.soft{font-style:italic;color:var(--grey)}
+.consult{font-family:Georgia,"Times New Roman",serif;font-size:13px;line-height:1.5}
+.flatlay{position:relative;margin:10px;border:1px solid var(--rule);overflow:hidden;background:var(--beige);padding:18px 10px}
+.flatlay>.ph{position:absolute;inset:0;border:0}
+.flatlay>.ph img{width:100%;height:100%;object-fit:cover}
+.flatlay>.ph.missing::after{top:8px;transform:none;text-align:right;padding-right:6px}
+.ticket{position:relative;margin:0 auto;max-width:640px;display:flex;flex-direction:column;box-shadow:2px 3px 0 rgba(0,0,0,.35);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.ticket .tmain{padding:10px;position:relative}
+.ticket .tstub{padding:8px 10px;font-size:10px}
+.ticket .tf{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;margin:8px 0}
+.ticket .f small{display:block;font-size:8px;letter-spacing:1px;opacity:.75}
+.ticket .f b{display:block;font-size:11px;line-height:1.25}
+.ticket .f.wide{grid-column:1 / -1}
+.ticket .route{display:flex;align-items:center;gap:8px}
+.ticket .route .f{flex:1}
+.ticket .route .f b{font-size:14px}
+.ticket .arrow{font-size:18px}
+.ticket input.pname{width:100%;font:inherit;font-weight:bold;font-size:12px;text-transform:uppercase;border:0;border-bottom:1px dotted currentColor;background:transparent;color:inherit;padding:0;outline:none}
+.ticket .f b.pprint{display:none}
+.ticket .tnote{font-size:10px;font-style:italic;margin-top:6px}
+.stamp{display:inline-block;margin:4px 0 2px 6px;transform:rotate(-6deg);border:2px solid #b3332a;color:#b3332a;font:bold 11px "Courier New",Courier,monospace;padding:3px 6px;letter-spacing:1px;opacity:.85;background:rgba(255,255,255,.15)}
+.barcode{display:flex;height:26px;gap:0;margin:6px 0 2px}
+.barcode i{display:block;background:#111;height:100%}
+/* airline */
+.t-air{background:#fff;color:#1c2a33;font-family:Verdana,Geneva,sans-serif}
+.t-air .thead{background:var(--teal);color:#fff;margin:-10px -10px 8px;padding:6px 10px;font-family:Georgia,serif;letter-spacing:2px;font-size:13px;display:flex;justify-content:space-between;align-items:center}
+.t-air .thead span{font-family:Verdana,sans-serif;font-size:10px;letter-spacing:1px}
+.t-air .tstub{border-top:2px dashed #9aa9b0;background:#eef4f3}
+/* suburban bus */
+.t-bus{background:#f2ecd9;color:#2a3a2a;font-family:"Courier New",Courier,monospace;max-width:330px;border:1px solid #c8bd9a}
+.t-bus .thead{text-align:center;border-bottom:1px dashed #6f6a55;padding-bottom:6px;margin-bottom:6px;font-weight:bold;letter-spacing:1px;font-size:12px}
+.t-bus .thead span{display:block;font-size:24px;letter-spacing:3px;color:#1e6b4b}
+.t-bus .holes{display:flex;justify-content:space-around;padding:5px 12px 0}
+.t-bus .holes i{width:9px;height:9px;border-radius:50%;background:#5b5446;display:block}
+.t-bus .f b,.t-bus input.pname{font-family:"Courier New",Courier,monospace}
+.t-bus .tstub{border-top:2px dashed #6f6a55;text-align:center}
+/* country rail */
+.t-rail{background:#e9d9a6;color:#1b1b1b;font-family:Georgia,"Times New Roman",serif;max-width:420px;border:3px double #1b1b1b;text-transform:uppercase}
+.t-rail .tmain{border-left:14px solid #9c2f25;text-align:center}
+.t-rail .thead{letter-spacing:3px;font-size:13px;border-bottom:1px solid #1b1b1b;padding-bottom:5px;margin-bottom:6px}
+.t-rail .thead span{display:block;font-size:11px;letter-spacing:2px;margin-top:2px}
+.t-rail .tf{text-align:left}
+.t-rail .tnote{text-transform:none}
+.t-rail .tstub{border-top:1px dashed #1b1b1b;border-left:14px solid #9c2f25;text-align:center}
+.endbtns{margin:12px 10px;text-align:center}
+.endbtns .linkbtn{display:inline-block;margin-top:12px;font-size:11px}
+.ending .lines p{font-family:Georgia,"Times New Roman",serif;font-size:16px;color:var(--teal-d);margin:0 0 12px}
+@media (min-width:600px){
+  .t-air{flex-direction:row}
+  .t-air .tmain{flex:1}
+  .t-air .tstub{width:170px;border-top:0;border-left:2px dashed #9aa9b0}
+  .ticket .tf{grid-template-columns:1fr 1fr 1fr}
+  .t-bus .tf,.t-rail .tf{grid-template-columns:1fr 1fr}
+}
+@media print{
+  body{background:#fff}
+  body *{visibility:hidden}
+  .ticket,.ticket *{visibility:visible}
+  .ticket{position:absolute;left:0;top:0;box-shadow:none}
+  .ticket input.pname{display:none}
+  .ticket .f b.pprint{display:block}
+}
+
+/* lost property */
+table.reg{width:100%;border-collapse:collapse;font-size:11px;background:#fff}
+table.reg th,table.reg td{border:1px solid var(--rule);padding:5px 6px;text-align:left;vertical-align:top}
+table.reg th{background:var(--beige-d);font-weight:bold;font-size:10px;text-transform:uppercase;letter-spacing:1px}
+table.reg td.ref{font-family:"Courier New",Courier,monospace;white-space:nowrap;font-weight:bold}
+table.reg td{position:relative}
+.collected{display:inline-block;margin-left:6px;border:2px solid #b3332a;color:#b3332a;font:bold 10px "Courier New",Courier,monospace;padding:0 4px;letter-spacing:1px;transform:rotate(-5deg)}
+
+/* revisit postcard */
+.postcard{margin:10px;background:#fffaf0;border:1px solid #c9bb98;box-shadow:2px 2px 0 rgba(0,0,0,.15);padding:10px;position:relative;transform:rotate(-1deg)}
+.postcard .pstamp{float:right;width:38px;height:46px;border:2px dotted #b3332a;margin:0 0 6px 8px}
+.postcard .pdate{font-size:10px;color:var(--grey);margin:0 0 6px}
+.postcard p.msg{font-family:"Comic Sans MS","Bradley Hand","Segoe Print",cursive;font-size:13px;color:#2b3d6b;line-height:1.5}
+
+/* footer */
+#foot{border-top:3px double var(--teal);background:var(--beige);padding:10px;font-size:10px;color:var(--grey);text-align:center;margin-top:14px}
+#foot .links a,#foot .links span{color:var(--link)}
+#foot .links span{text-decoration:underline;cursor:default}
+#foot p{margin:0 0 6px}
+.counter{display:inline-block;font-family:"Courier New",Courier,monospace;background:#111;color:#7cfc7c;padding:1px 4px;letter-spacing:2px;border:1px inset #777;font-size:11px}
+
+@media (min-width:600px){
+  body{font-size:12px}
+  h1{font-size:28px}
+  .special .thumb{width:140px}
+  .office{width:30%}
+  .hero>.ph img{max-height:340px;object-fit:cover}
+  .teamimg{max-width:480px;margin:0 auto}
+}
+</style>
+</head>
+<body>
+<div id="wrap">
+  <div id="mast">
+    <a href="#home">
+      <div class="logo">OTHERWHERE TRAVEL CO.</div>
+      <div class="strap">Est. 1987 &middot; <i>Further than you'd think.</i></div>
+    </a>
+  </div>
+  <div id="navbar"><a href="#home">Home</a> &nbsp;|&nbsp; <a href="#quiz">Find your perfect destination</a></div>
+  <div id="main"></div>
+  <div id="foot"></div>
+</div>
+
+<script>
+(function(){
+'use strict';
+
+/* ---------- state (localStorage only) ---------- */
+var KEY = 'otherwhere-v1';
+function lsGet(){ try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch(e){ return {}; } }
+function lsSet(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} }
+function ssGet(k){ try { return sessionStorage.getItem(k); } catch(e){ return null; } }
+function ssSet(k,v){ try { sessionStorage.setItem(k,v); } catch(e){} }
+
+function isoDate(d){ return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2); }
+
+var S = lsGet();
+if (!S.firstVisit){ S.firstVisit = isoDate(new Date()); lsSet(); }
+// A revisit is any new browser session after a booking was made.
+var REVISIT = !!S.booked && ssGet('ow-booked') !== '1';
+
+/* ---------- helpers ---------- */
+var $main = document.getElementById('main');
+var $foot = document.getElementById('foot');
+function esc(s){ return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+// Image with a beige placeholder showing the filename if the file is missing.
+function img(file, alt, cls, id){
+  return '<div class="ph '+(cls||'')+'" data-f="'+file+'"'+(id?' id="'+id+'"':'')+'>'+
+    '<img src="img/'+file+'" alt="'+esc(alt||'')+'" onerror="this.parentNode.classList.add(\'missing\')" onload="this.parentNode.classList.remove(\'missing\')">'+
+    '</div>';
+}
+// Instant image swap (no crossfade).
+function swapImg(wrap, file){
+  if (!wrap) return;
+  wrap.setAttribute('data-f', file);
+  wrap.querySelector('img').src = 'img/'+file;
+}
+
+/* ---------- footer ---------- */
+function renderFooter(){
+  var h = '<p class="links">&copy; 1999 Otherwhere Travel Co. Pty Ltd &middot; Licensed Travel Agent No. 2TA 0017 &middot; '+
+    // TODO: Privacy, Terms & Conditions and Contact Us have no copy in LORE.md, so they are inert.
+    '<span>Privacy</span> &middot; <span>Terms &amp; Conditions</span> &middot; <span>Contact Us</span> &middot; <a href="#lost">Lost Property</a>'+
+    (REVISIT ? ' &middot; <a href="#cancel">Cancel my booking</a>' : '')+'</p>'+
+    '<p>Best viewed in Netscape Navigator 4 at 800&times;600. Last updated 14 March 1999.</p>'+
+    '<p><i>Otherwhere Travel Co. is a work of fiction. No real bookings, no payments, and nothing leaves your device.</i></p>'+
+    '<p>You are visitor <span class="counter">'+(REVISIT?'000002':'000001')+'</span></p>';
+  $foot.innerHTML = h;
+}
+
+/* ---------- homepage ---------- */
+function renderHome(){
+  var welcome = '';
+  if (REVISIT){
+    welcome = '<p class="welcome">'+(S.name ? 'Welcome back, '+esc(S.name)+'. Room 17 has been kept as you left it.' : 'Welcome back, traveller.')+'</p>';
+  }
+  var reviewHref = S.quizDone ? '#'+S.dest+'/review' : '#quiz/review';
+  var h =
+  '<div class="hero">'+
+    img('home-hero.jpg','A quiet coastal town at golden hour') +
+    '<div class="pad">'+ welcome +
+      '<h1>The holiday you\'ve been meaning to take.</h1>'+
+      '<p>Hand-picked escapes for the discerning Australian traveller. Now you can book online in minutes &mdash; no need to visit our office!</p>'+
+      '<p><a class="btn big" href="#quiz">Find your perfect destination &#9656;</a></p>'+
+    '</div>'+
+  '</div>'+
+
+  '<div class="box"><div class="bh">Why book with Otherwhere?</div><div class="bb">'+
+    '<div class="office">'+img('home-office.jpg','Our office')+'</div>'+
+    '<ul class="ticks">'+
+      '<li>Friendly, personal service since 1987</li>'+
+      '<li>Secure online booking with 128-bit encryption</li>'+
+      '<li>Every itinerary tailored to you. And we do mean <i>you</i>.</li>'+
+      '<li>No hidden fees. Ever.</li>'+
+    '</ul><div style="clear:both"></div>'+
+  '</div></div>'+
+
+  '<div class="box"><div class="bh">This month\'s specials</div><div class="bb">'+
+    special('sum','esm-header.jpg','The Endless Summer','Coastal getaway. Long days, short queues.','From $299 pp twin share.')+
+    special('nbh','nbh-header.jpg','The Neighbourhood','Suburban charm with a homely touch. Perfect for families.','From $189 pp.')+
+    special('stn','stn-header.jpg','The Last Station','A heritage rail experience for the reflective traveller.','From $349 pp.')+
+  '</div></div>'+
+
+  '<div class="box"><div class="bh">Guest reviews</div><div class="bb">'+
+    '<p><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span> <span class="review">&ldquo;Sometimes I think about the version of me who&hellip;&rdquo;</span> <a href="'+reviewHref+'"><i>Read full review &#9656;</i></a></p>'+
+    '<p class="grey">&mdash; Guest no. 0017 &middot; Reviewed 14 January 1999</p>'+
+  '</div></div>'+
+
+  '<div class="box"><div class="bh">Meet our team</div><div class="bb">'+
+    '<p>Every one of our consultants has travelled with us personally, so they know exactly where you\'re coming from.</p>'+
+    '<div class="teamimg">'+img(REVISIT ? 'team-b.jpg' : 'team-a.jpg','Our head office team')+'</div>'+
+    '<p class="cap">Our head office team, Christmas 1998. (Margaret is the one waving.)'+
+      (REVISIT ? ' Welcome to our newest consultant, no. 0017, who starts soon.' : '')+'</p>'+
+  '</div></div>';
+  $main.innerHTML = h;
+}
+function special(id, file, name, line, price){
+  return '<div class="special"><div class="thumb"><a href="#'+id+'">'+img(file,name)+'</a></div>'+
+    '<div><h3><a href="#'+id+'">'+name+'</a></h3><p>'+line+' <span class="price">'+price+'</span></p></div></div>';
+}
+
+
+/* ---------- quiz (LORE.md section 3) ---------- */
+// Each answer: [text, points, vars]
+var QUIZ = [
+  {q:"Who's travelling?", a:[
+    ['Just me',{STN:1},{party:'solo'}],
+    ['Me and my partner',{SUM:1},{party:'partner'}],
+    ['The whole family',{NBH:1},{party:'family'}],
+    ['Me and a mate',{SUM:1},{party:'friend'}]]},
+  {q:'Your ideal holiday pace?', a:[
+    ['Lie on a beach and do nothing',{SUM:1},{}],
+    ['Wander about and get a bit lost',{STN:1},{}],
+    ['Catch up with people, eat well',{NBH:1},{}],
+    ['Anything with a good train trip',{STN:1},{}]]},
+  {q:'Budget?', a:[
+    ["Whatever's cheapest",{},{fare:'ECONOMY'}],
+    ['Mid-range, nothing fancy',{},{fare:'ECONOMY'}],
+    ["I've been saving for this",{},{fare:'FIRST'}],
+    ["I'll know it's worth it when I see it",{},{fare:'STANDBY'}]]},
+  {q:'Preferred travel year?', helper:'Most travellers choose a year they remember fondly.', a:[
+    ['The summer I was seventeen',{SUM:2},{era:'seventeen'}],
+    ['Before the house was sold',{NBH:2},{era:'house'}],
+    ['The year everything changed',{STN:2},{era:'changed'}],
+    ['This year is fine, thanks',{},{era:'now',sceptic:1}]]},
+  {q:'Choose one carry-on item.', helper:'Luggage allowance is strictly one item of sentimental value.', a:[
+    ['A Discman and one CD',{SUM:1},{keepsake:'discman'}],
+    ['A spare key I never gave back',{NBH:1},{keepsake:'key'}],
+    ['A letter I never posted',{STN:1},{keepsake:'letter'}],
+    ["Nothing. I'd like to travel light.",{},{keepsake:'none'}]]},
+  {q:'Which would make the best souvenir?', a:[
+    ["A song I can't quite remember",{SUM:1},{souvenir:'song'}],
+    ["A recipe in someone's handwriting",{NBH:1},{souvenir:'recipe'}],
+    ['A ticket for a journey I never took',{STN:1},{souvenir:'ticket'}],
+    ['A photograph of tomorrow',{SUM:1},{souvenir:'photo'}]]},
+  {q:'Who would you like to run into?', a:[
+    ['Old friends, exactly as they were',{SUM:2},{}],
+    ['Neighbours who still know my name',{NBH:2},{}],
+    ['Someone I almost knew',{STN:2},{}],
+    ["Myself, if that's allowed",{NBH:1},{self:1}]]},
+  {q:"Which road didn't you take?", helper:'This helps us find your nearest departure point.', a:[
+    ['The move overseas',{STN:2},{road:'overseas'}],
+    ['The band (or the art, or the thing I was good at)',{SUM:2},{road:'band'}],
+    ["The person I didn't call back",{STN:1,SUM:1},{road:'person'}],
+    ['Staying in my hometown',{NBH:2},{road:'hometown'}],
+    ["None, really. I'm happy where I am.",{NBH:1},{road:'none'}]]},
+  {q:'How long will you be staying?', a:[
+    ['A long weekend',{SUM:1},{stay:'weekend'}],
+    ['A week, maybe two',{NBH:1},{stay:'fortnight'}],
+    ["Until I've seen what I came to see",{STN:1},{stay:'open'}],
+    ["I'd like to come home afterwards, please",{NBH:1},{stay:'home',anchor:1}]]}
+];
+// Defaults for browsing without the quiz (LORE section 4).
+// TODO: LORE gives no browsing default for era or fare; 'now' and 'ECONOMY' are used.
+var DEFAULTS = {party:'solo', fare:'ECONOMY', era:'now', sceptic:0, keepsake:'none', souvenir:'photo', self:0, road:'none', stay:'home', anchor:0};
+var Q4_DEST = ['SUM','NBH','STN',null];
+var Q8_DEST = ['STN','SUM','STN','NBH',null];
+
+// picks: array of 9 answer indexes. Returns {dest, vars}.
+function scoreQuiz(picks){
+  var pts = {SUM:0,NBH:0,STN:0}, vars = {};
+  for (var k in DEFAULTS) vars[k] = DEFAULTS[k];
+  picks.forEach(function(ai, qi){
+    var a = QUIZ[qi].a[ai];
+    for (var d in a[1]) pts[d] += a[1][d];
+    for (var v in a[2]) vars[v] = a[2][v];
+  });
+  var max = Math.max(pts.SUM, pts.NBH, pts.STN);
+  var tied = ['SUM','NBH','STN'].filter(function(d){ return pts[d] === max; });
+  var dest;
+  if (tied.length === 1) dest = tied[0];
+  else {
+    var q8 = Q8_DEST[picks[7]], q4 = Q4_DEST[picks[3]];
+    if (q8 && tied.indexOf(q8) > -1) dest = q8;
+    else if (q4 && tied.indexOf(q4) > -1) dest = q4;
+    else dest = ['NBH','SUM','STN'].filter(function(d){ return tied.indexOf(d) > -1; })[0];
+  }
+  return {dest: dest.toLowerCase(), vars: vars, pts: pts};
+}
+window.__owScore = scoreQuiz; // exposed for testing only
+
+var quizPicks = [];
+function renderQuiz(fromReview){
+  var i = quizPicks.length;
+  var item = QUIZ[i];
+  var h = '<div class="pad quiz"><h1>Find your perfect destination</h1>';
+  if (fromReview && i === 0) h += '<div class="note">Full reviews are matched to your destination. Please complete our Destination Finder first.</div>';
+  h += '<div class="box" style="margin:0"><div class="bb">'+
+    '<div class="prog">Question '+(i+1)+' of '+QUIZ.length+'</div>'+
+    '<div class="bar"><i style="width:'+Math.round(i/QUIZ.length*100)+'%"></i></div>'+
+    '<h2>'+(i+1)+'. '+esc(item.q)+'</h2>'+
+    (item.helper ? '<p class="helper">'+esc(item.helper)+'</p>' : '');
+  item.a.forEach(function(a, ai){
+    h += '<button class="ans" data-a="'+ai+'"><b>'+'ABCDE'[ai]+'</b>'+esc(a[0])+'</button>';
+  });
+  h += '</div></div></div>';
+  $main.innerHTML = h;
+  Array.prototype.forEach.call($main.querySelectorAll('.ans'), function(btn){
+    btn.addEventListener('click', function(){
+      quizPicks.push(+btn.getAttribute('data-a'));
+      if (quizPicks.length < QUIZ.length){ renderQuiz(fromReview); window.scrollTo(0,0); }
+      else finishQuiz(fromReview);
+    });
+  });
+}
+function finishQuiz(fromReview){
+  var r = scoreQuiz(quizPicks);
+  S.vars = r.vars; S.quizDone = true; S.dest = r.dest; S.picks = quizPicks.slice();
+  lsSet();
+  quizPicks = [];
+  location.hash = '#'+r.dest+(fromReview ? '/review' : '');
+}
+
+
+/* ---------- destination pages (LORE.md section 5) ---------- */
+function V(){ return S.quizDone && S.vars ? S.vars : DEFAULTS; }
+
+var PARTY_LINE = {
+  solo:'Solo travellers: someone will still be up when you get in.',
+  partner:'Your partner will be introduced around as if they\'ve always been here.',
+  family:'Family bookings sleep everyone you\'ve ever counted as family.',
+  friend:'Your mate\'s bike is already on the lawn.'};
+var OPENER_END = {overseas:'never got on the plane.', band:'put the guitar down.', person:'never rang back.', hometown:'left town.', none:'didn\'t need a holiday.'};
+
+var DEST = {
+  sum:{
+    code:'ESM', name:'The Endless Summer', header:'esm-header.jpg', hlPic:'esm-pool.jpg',
+    sub:'The sun sets eventually. Just not today.',
+    intro:function(v){ return 'A small coastal town where the milk bar still does a mixed lolly bag for twenty cents and the afternoons last as long as you need them to. '+
+      {seventeen:'Return to the summer you were seventeen, at 1998 prices.', house:'Spend the holidays the way you did before the house was sold.',
+       changed:'Enjoy one last summer before everything changed.', now:'Finally take this summer, the one you\'ve been too busy to have.'}[v.era]+
+      ' Your towel is already on the sand. Someone has saved you a spot.'; },
+    hl:function(v){ return [
+      '<b>Golden hour, all day.</b> Our sun reaches the horizon at about 7:40pm, then thinks better of it.',
+      '<b>1998 prices, guaranteed.</b> Chips $2. Bus fare 80c. Petrol: please don\'t ask.',
+      {discman:'Bring your Discman. The batteries last the whole trip and the CD never skips.', key:'Bring your key. Every screen door in town will open for it.',
+       letter:'Bring your letter. The postbox outside the newsagent still takes 45c stamps.', none:'Travel light. Thongs and towel provided.'}[v.keepsake]]; },
+    t1:['Lovely spot. The bloke at the kiosk looked so familiar I asked if we\'d met. He said, \'Not yet.\'','Kerry, Toowoomba'],
+    t2:{overseas:'I went, and every January I still come back here for the jetty and the chips. I\'d love to know what the one who stayed did with all that time at home.',
+        band:'I didn\'t. I play the pub on the Esplanade every Friday, and Mum still comes. I wonder what the sensible one built instead. Something good, I reckon.',
+        person:'I rang. We meet at the kiosk at four, every day. I hope the other one found someone who saves them a spot.',
+        hometown:'I stayed, and here it\'s the last day of the school holidays, every day. I wonder what the city taught them. Probably how to park.',
+        none:'Lucky thing. I hear they\'re doing fine. Better than fine, actually.'},
+    sig:'Guest, Room 17', selfSig:'Room 17',
+    fine:function(v){ return 'Prices quoted in 1998 Australian dollars. Sunscreen recommended; ageing not included. Guests may experience mild d&eacute;j&agrave; vu, particularly near jukeboxes. The sun does not set, so please don\'t ask staff when it will. '+
+      PARTY_LINE[v.party]+' Otherwhere accepts no responsibility for guests meeting themselves on the foreshore. Please be kind; you were doing your best. Return transfers depart daily. Most guests take one eventually. Fares may be settled by a third party on the traveller\'s behalf.'; },
+    upsell:['Yes, extend my stay (complimentary).','The sun\'s in no hurry, and neither are we.']
+  },
+  nbh:{
+    code:'NBH', name:'The Neighbourhood', header:'nbh-header.jpg', hlPic:'room-a.jpg', finePic:'nbh-window.jpg',
+    sub:'Familiar streets. Friendly faces. Your room is ready.',
+    intro:function(v){ return 'Some trips are about seeing something new. This one is about being seen. Stroll leafy streets where the neighbours wave from their driveways, the sprinklers tick over at five, and '+
+      {song:'someone two doors down is humming a song you can\'t quite place', recipe:'something\'s in the oven that you\'d know anywhere',
+       ticket:'the bus driver says your name like he\'s said it a thousand times', photo:'the street looks exactly like a photo you haven\'t taken yet'}[v.souvenir]+
+      '. Everyone here remembers you. Some of them remember you better than you do.'; },
+    hl:function(v){ return [
+      '<b>Your room, prepared.</b> Bed made, window open, the desk lamp already warm.',
+      '<b>Nothing has moved.</b> Not the corner shop, not the bloke at number 9, not the tree you fell out of.',
+      {key:'Your key still works. It always did.', discman:'Your Discman is on the bedside table, where you left it.',
+       letter:'A reply to your letter is waiting on the hall table.', none:'Come as you are. Everything you need is still in the cupboard.'}[v.keepsake]]; },
+    t1:['Mrs Adeyemi next door had a casserole on the bench before I\'d put my bag down. I\'ve never met her. She\'s known me since I was four.','Graham, Ipswich'],
+    t2:{overseas:'I went, came back years later, and bought a place two streets from Mum. I\'d love to see what the one who never left has done with the old place.',
+        band:'Mine\'s in the soundproofed garage; we rehearse Thursdays. I hope the other one still sings in the car.',
+        person:'We got the house on the corner in the end. The porch light\'s always on. I hope theirs is too.',
+        hometown:'I stayed. Same street, same school run, different decade. I\'d give a lot to hear what their life sounds like.',
+        none:'Honestly? Same. Tell them I said hello.'},
+    sig:'Resident, No. 17', selfSig:'No. 17',
+    fine:function(v){ return 'Accommodation is a single-storey brick-and-tile residence, approx. 1.2km from the shops. Guests may find their height marked on the laundry doorframe. Please don\'t correct the neighbours if they use a nickname you haven\'t heard in years; it upsets them. '+
+      PARTY_LINE[v.party]+' Your room has been prepared as you left it, not as you remember it. Some guests find this confronting. Otherwhere cannot guarantee which year the kitchen calendar will show. Dinner is at six. Fares may be settled by a third party on the traveller\'s behalf.'; },
+    upsell:['Yes, extend my stay (complimentary).','Your room is yours as long as you like. Dinner\'s at six, breakfast\'s at seven.']
+  },
+  stn:{
+    code:'LST', name:'The Last Station', header:'stn-header.jpg', hlPic:'stn-waiting.jpg',
+    sub:'For travellers who feel they got off at the wrong stop.',
+    intro:function(v){ return 'Not every journey goes to plan. Somewhere back there was a junction, and you took the line you took. The Last Station is a quiet heritage terminus where every line meets, with comfortable waiting rooms, a decent tea trolley, and onward connections to '+
+      {overseas:'the city you nearly moved to', band:'the stage you talked yourself out of', person:'the person you didn\'t call back',
+       hometown:'the town you never left', none:'anywhere you fancy, no obligation'}[v.road]+'.'; },
+    hl:function(v){ return [
+      '<b>Every departure, every platform.</b> Our board lists services to anywhere you might have been.',
+      '<b>Unhurried connections.</b> Trains leave when you\'re ready. Missed services are rescheduled at no charge.',
+      {letter:'Our postbox delivers to any address, in any year. Your letter will arrive.', key:'Lockers available. Your key fits number 17.',
+       discman:'Quiet carriage. Bring your Discman; the scenery has a soundtrack.', none:'Travelling light? Smart. Luggage on this line gets heavy.'}[v.keepsake]]; },
+    t1:['The stationmaster told me he used to be a traveller himself. Missed his connection in 1994 and liked the place too much to leave. Lovely fellow.','Sunita, Logan'],
+    t2:{overseas:'I took the London train. Flat in Islington, rain on the windows, a job I love. I write to them sometimes. They never write back, which is fair; they\'re busy living it.',
+        band:'I took the gig. Six years in a van that smelled of hot chips. Wouldn\'t trade it. I suspect they wouldn\'t trade theirs either.',
+        person:'I rang. Twenty-odd years, and we still argue about whose turn it is to call. I hope they\'re loved. I think they are.',
+        hometown:'I got off one stop early and never got back on. Small town, big sky. I hear the city\'s been good to them.',
+        none:'I envy them a bit, if I\'m honest. Not everyone needs another line.'},
+    sig:'Passenger, Seat 17A', selfSig:'Seat 17',
+    fine:function(v){ return 'Onward connections are subject to availability and to who you were at the time. Otherwhere does not guarantee the line you didn\'t take was better, only that it was there. Platform announcements may use your childhood name. Timeline changes may incur a small administration fee. '+
+      {weekend:'Long-weekend fares include a return seat, already booked.', fortnight:'Weekly passes may be extended at the ticket window.',
+       open:'Open tickets stay valid until you\'ve seen what you came to see.', home:'Your return ticket has been printed first, as requested.'}[v.stay]+
+      ' The train home leaves from Platform 1 and has never once been late. Some guests choose to stay on at the other end. They send postcards, and they seem happy. They always ask after you. Fares may be settled by a third party on the traveller\'s behalf.'; },
+    upsell:['Yes, keep my ticket open (complimentary).','Trains home run daily, whenever you\'re ready.']
+  }
+};
+
+
+function renderDest(id, toReview){
+  var d = DEST[id], v = V();
+  var h = '<div class="dest">';
+  if (S.quizDone && S.dest === id){
+    h += '<div class="results"><p>We\'ve found your perfect destination.</p>'+
+      (v.sceptic ? '<p>You said this year is fine. We believe you. We\'ve found somewhere close by anyway.</p>' : '')+'</div>';
+  }
+  h += img(d.header, d.name) +
+    '<div class="pad"><h1>'+d.name+'</h1><p class="sub">'+d.sub+'</p><p>'+d.intro(v)+'</p></div>';
+
+  var hls = d.hl(v);
+  h += '<div class="box hl"><div class="bh">Highlights</div><div class="bb">'+
+    '<div class="pic">'+img(d.hlPic, '', '', id==='nbh' ? 'room' : null)+'</div>'+
+    '<ol>'+hls.map(function(x){ return '<li>'+x+'</li>'; }).join('')+'</ol></div></div>';
+
+  h += gadgetHTML(id);
+  h += postcardHTML(id);
+
+  var sig = v.self ? 'You\'d recognise me. '+d.selfSig : d.sig;
+  h += '<div class="box"><div class="bh">Guest reviews</div><div class="bb">'+
+    '<div class="testi"><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><br><q>'+d.t1[0]+'</q><p class="sig">&mdash; '+d.t1[1]+'</p></div>'+
+    '<div class="testi" id="t2"><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span> <span class="grey">Guest no. 0017 &middot; Reviewed 14 January 1999</span><br>'+
+      '<q>Sometimes I think about the version of me who '+OPENER_END[v.road]+' '+d.t2[v.road]+'</q><p class="sig">&mdash; '+sig+'</p></div>'+
+  '</div></div>';
+
+  h += '<div class="box"><div class="bh">Fine print</div><div class="bb fine">'+
+    (d.finePic ? '<div class="pic">'+img(d.finePic,'')+'</div>' : '')+
+    d.fine(v)+'<div style="clear:both"></div></div></div>';
+
+  h += '<div class="upsell"><label><input type="checkbox" id="upsell" checked> <b>'+d.upsell[0]+'</b> '+d.upsell[1]+'</label></div>'+
+    '<div class="booknow"><button class="btn big" id="book">Book Now</button></div>';
+  h += '</div>';
+  $main.innerHTML = h;
+
+  document.getElementById('book').addEventListener('click', function(){
+    if (!S.quizDone){ location.hash = '#quiz'; return; }
+    bookNow(id, document.getElementById('upsell').checked);
+  });
+  if (id === 'nbh') initRoomSwap(v.keepsake);
+  initGadget(id);
+  if (toReview){
+    var t2 = document.getElementById('t2');
+    // Re-anchor as images above it load, until the reader scrolls themselves.
+    var moved = false, stop = function(){ moved = true; };
+    window.addEventListener('touchstart', stop, {once:true}); window.addEventListener('wheel', stop, {once:true});
+    [0, 300, 800, 1500].forEach(function(ms){ setTimeout(function(){ if (!moved && document.body.contains(t2)) t2.scrollIntoView(); }, ms); });
+  }
+}
+
+// Bedroom: room-a until highlight 1 has been seen, scrolled away and come back.
+// The swap happens while it is out of view, so it is simply different on return.
+function initRoomSwap(keepsake){
+  var wrap = document.getElementById('room');
+  if (!wrap || !('IntersectionObserver' in window)) return;
+  var seen = false;
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (e.isIntersecting) seen = true;
+      else if (seen){ swapImg(wrap, 'room-b-'+keepsake+'.jpg'); io.disconnect(); }
+    });
+  });
+  io.observe(wrap);
+}
+
+function bookNow(id, extended){
+  S.booked = true; S.dest = id; S.extended = !!extended; S.keepsake = V().keepsake;
+  lsSet(); ssSet('ow-booked','1');
+  location.hash = '#booked';
+}
+
+
+/* ---------- gadgets ---------- */
+function gadgetHTML(id){
+  if (id === 'sum') return '<div class="box"><div class="bh">Beach Cam</div><div class="bb">'+
+    '<p class="camtitle"><b>LIVE</b> from the Esplanade &middot; updated every 60 seconds.</p>'+
+    '<div class="cam" id="cam">'+img(ssGet('ow-cam-b') ? 'beachcam-b.jpg' : 'beachcam-a.jpg','Beach Cam')+
+      '<span class="ov live">CAM 1 &#9679; LIVE</span><span class="ov ts" id="camts"></span><div class="loading">Loading&hellip;</div></div>'+
+    '<div class="gbtns">'+['6AM','NOON','6PM','9PM','MIDNIGHT'].map(function(t){ return '<button class="btn" data-t="'+t+'">'+t+'</button>'; }).join('')+'</div>'+
+    '<p class="cap" id="camcap">'+(ssGet('ow-cam-b') ? 'Conditions: sunny. Visibility: excellent.' : 'Conditions: sunny.')+'</p>'+
+  '</div></div>';
+  if (id === 'nbh') return '<div class="box"><div class="bh">Street Directory</div><div class="bb">'+
+    '<p>Plan your day. Where would you like to go?</p>'+
+    '<div class="map">'+mapSVG()+'</div>'+
+    '<div class="gbtns">'+[['shops','The shops'],['school','The school'],['station','The station'],['beach','The beach']].map(function(b){ return '<button class="btn" data-r="'+b[0]+'">'+b[1]+'</button>'; }).join('')+'</div>'+
+    '<p class="cap" id="mapcap" style="visibility:hidden">All roads lead home. Please drive carefully.</p>'+
+  '</div></div>';
+  if (id === 'stn') return '<div class="box"><div class="bh">Departure Board</div><div class="bb">'+
+    '<div class="board" id="board"><div class="hd">TIME &middot; DESTINATION &middot; PLAT &middot; STATUS</div></div>'+
+    '<div class="gbtns"><button class="btn" id="refresh">Refresh departures</button></div>'+
+    '<p class="boardnote" id="boardnote" style="display:none">Some destinations have recently changed.</p>'+
+  '</div></div>';
+  return '';
+}
+function initGadget(id){
+  if (id === 'sum') initCam();
+  if (id === 'nbh') initMap();
+  if (id === 'stn') initBoard();
+}
+
+/* Beach Cam: the sun never moves. MIDNIGHT shows beachcam-b, which then stays for the session. */
+var camTimer = null;
+function pad2(n){ return ('0'+n).slice(-2); }
+function initCam(){
+  var cam = document.getElementById('cam'), ts = document.getElementById('camts'), cap = document.getElementById('camcap');
+  var fixed = null; // [h, m, s] once a button has been pressed
+  function stamp(){
+    var d = new Date(), t = fixed || [d.getHours(), d.getMinutes(), d.getSeconds()];
+    ts.textContent = '14/01/1999 '+pad2(t[0])+':'+pad2(t[1])+':'+pad2(t[2]);
+  }
+  stamp();
+  clearInterval(camTimer);
+  camTimer = setInterval(function(){ if (!document.body.contains(ts)) return clearInterval(camTimer); if (!fixed) stamp(); }, 1000);
+  var HOURS = {'6AM':6,'NOON':12,'6PM':18,'9PM':21,'MIDNIGHT':0};
+  Array.prototype.forEach.call(cam.parentNode.querySelectorAll('[data-t]'), function(btn){
+    btn.addEventListener('click', function(){
+      var t = btn.getAttribute('data-t');
+      cam.classList.add('isloading');
+      setTimeout(function(){
+        fixed = [HOURS[t], 0, Math.floor(Math.random()*50)+3];
+        if (t === 'MIDNIGHT') ssSet('ow-cam-b','1');
+        var b = !!ssGet('ow-cam-b');
+        swapImg(cam.querySelector('.ph'), b ? 'beachcam-b.jpg' : 'beachcam-a.jpg');
+        cap.textContent = b ? 'Conditions: sunny. Visibility: excellent.' : 'Conditions: sunny.';
+        stamp();
+        cam.classList.remove('isloading');
+      }, 650);
+    });
+  });
+}
+
+/* Street Directory: every route ends at No. 17. */
+var MAP_START = [90,110], NO17 = [170,180];
+// Each route is a list of polylines (the beach leaves one edge and re-enters at the other).
+var ROUTES = {
+  fromStart:{
+    shops:  [[[90,110],[50,110],[50,58],[50,180],[170,180]]],
+    school: [[[90,110],[130,110],[130,40],[250,40],[210,40],[210,180],[170,180]]],
+    station:[[[90,110],[280,110],[280,175],[280,180],[170,180]]],
+    beach:  [[[90,110],[50,110],[0,110]],[[320,180],[170,180]]]
+  },
+  from17:{
+    shops:  [[[170,180],[130,180],[130,110],[50,110],[50,58],[50,180],[170,180]]],
+    school: [[[170,180],[130,180],[130,40],[262,40],[280,40],[280,180],[170,180]]],
+    station:[[[170,180],[130,180],[130,110],[280,110],[280,180],[170,180]]],
+    beach:  [[[170,180],[210,180],[210,110],[320,110]],[[0,180],[170,180]]]
+  }
+};
+function mapSVG(){
+  var g = '';
+  // grid + refs
+  for (var i=0;i<=6;i++) g += '<line x1="'+(i*320/6)+'" y1="0" x2="'+(i*320/6)+'" y2="240" stroke="#9fb3c2" stroke-width=".4"/>';
+  for (var j=0;j<=4;j++) g += '<line x1="0" y1="'+(j*60)+'" x2="320" y2="'+(j*60)+'" stroke="#9fb3c2" stroke-width=".4"/>';
+  'ABCDEF'.split('').forEach(function(c,i){ g += '<text x="'+(i*320/6+24)+'" y="8" font-size="7" fill="#6b7f8e" font-family="Verdana">'+c+'</text>'; });
+  [1,2,3,4].forEach(function(n,j){ g += '<text x="2" y="'+(j*60+34)+'" font-size="7" fill="#6b7f8e" font-family="Verdana">'+n+'</text>'; });
+  // reserve and blocks
+  g += '<rect x="62" y="124" width="54" height="42" fill="#cfe0b0" stroke="#9db67d" stroke-width=".6"/>';
+  g += '<rect x="226" y="124" width="40" height="42" fill="#e9dcc0" stroke="#c9b98f" stroke-width=".6"/>';
+  // minor roads (white, outlined)
+  var minor = [[0,40,320,40],[0,180,320,180],[50,0,50,240],[210,0,210,240],[280,0,280,200]];
+  minor.forEach(function(r){ g += '<line x1="'+r[0]+'" y1="'+r[1]+'" x2="'+r[2]+'" y2="'+r[3]+'" stroke="#8d8466" stroke-width="5.5"/>'; });
+  minor.forEach(function(r){ g += '<line x1="'+r[0]+'" y1="'+r[1]+'" x2="'+r[2]+'" y2="'+r[3]+'" stroke="#fffdf4" stroke-width="4"/>'; });
+  // main roads (red)
+  [[0,110,320,110],[130,0,130,240]].forEach(function(r){
+    g += '<line x1="'+r[0]+'" y1="'+r[1]+'" x2="'+r[2]+'" y2="'+r[3]+'" stroke="#7d2a22" stroke-width="7"/>'+
+         '<line x1="'+r[0]+'" y1="'+r[1]+'" x2="'+r[2]+'" y2="'+r[3]+'" stroke="#cf4a3c" stroke-width="5.5"/>';
+  });
+  // railway
+  g += '<line x1="0" y1="214" x2="320" y2="214" stroke="#222" stroke-width="3"/><line x1="0" y1="214" x2="320" y2="214" stroke="#fff" stroke-width="1.4" stroke-dasharray="5 5"/>';
+  // places
+  g += '<rect x="36" y="46" width="11" height="9" fill="#7a5aa0"/><text x="16" y="66" font-size="7" font-family="Verdana" fill="#333">SHOPS</text>';
+  g += '<rect x="286" y="46" width="11" height="9" fill="#7a5aa0"/><text x="270" y="66" font-size="7" font-family="Verdana" fill="#333">SCHOOL</text>';
+  g += '<rect x="272" y="205" width="16" height="9" fill="#222"/><text x="262" y="230" font-size="7" font-family="Verdana" fill="#333">STATION</text>';
+  g += '<rect x="165" y="187" width="10" height="8" fill="#b3332a"/><text x="160" y="204" font-size="8" font-weight="bold" font-family="Verdana" fill="#b3332a">17</text>';
+  // route layer + marker
+  g += '<g id="routelayer"></g>';
+  g += '<g id="here" transform="translate('+MAP_START[0]+','+MAP_START[1]+')"><circle r="4.5" fill="#1e6b6b" stroke="#fff" stroke-width="1.2"/>'+
+       '<rect x="6" y="-16" width="50" height="11" fill="#fffdf4" stroke="#1e6b6b" stroke-width=".6"/><text x="9" y="-8" font-size="7" font-family="Verdana" fill="#134a4a">You are here</text></g>';
+  return '<svg viewBox="0 0 320 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Street directory map">'+
+    '<rect width="320" height="240" fill="#f4ead0"/>'+g+'</svg>';
+}
+function initMap(){
+  var layer = document.getElementById('routelayer'), here = document.getElementById('here');
+  var btns = document.querySelectorAll('[data-r]'), cap = document.getElementById('mapcap');
+  var presses = 0, done = {}, busy = false;
+  var NS = 'http://www.w3.org/2000/svg';
+  // Turn a polyline into evenly spaced dot positions.
+  function dotsFor(line){
+    var pts = [];
+    for (var i=1;i<line.length;i++){
+      var a = line[i-1], b = line[i], dx = b[0]-a[0], dy = b[1]-a[1], len = Math.sqrt(dx*dx+dy*dy);
+      for (var t=0;t<len;t+=6) pts.push([a[0]+dx*t/len, a[1]+dy*t/len]);
+    }
+    pts.push(line[line.length-1]);
+    return pts;
+  }
+  Array.prototype.forEach.call(btns, function(btn){
+    btn.addEventListener('click', function(){
+      if (busy) return;
+      busy = true;
+      var key = btn.getAttribute('data-r');
+      presses++;
+      // By the third press, "You are here" has moved to No. 17.
+      if (presses >= 3) here.setAttribute('transform','translate('+NO17[0]+','+NO17[1]+')');
+      var route = (presses >= 3 ? ROUTES.from17 : ROUTES.fromStart)[key];
+      while (layer.firstChild) layer.removeChild(layer.firstChild);
+      var all = [];
+      route.forEach(function(line){ all = all.concat(dotsFor(line)); });
+      var i = 0;
+      function step(){
+        for (var k=0;k<2 && i<all.length;k++,i++){
+          var c = document.createElementNS(NS,'circle');
+          c.setAttribute('cx', all[i][0]); c.setAttribute('cy', all[i][1]); c.setAttribute('r', 1.7); c.setAttribute('fill', '#134a4a');
+          layer.appendChild(c);
+        }
+        if (i < all.length) requestAnimationFrame(step);
+        else {
+          busy = false; done[key] = 1;
+          if (Object.keys(done).length === 4) cap.style.visibility = 'visible';
+        }
+      }
+      requestAnimationFrame(step);
+    });
+  });
+}
+
+/* Departure Board: CSS split-flap. Each refresh changes the board, then it stays put. */
+function initBoard(){
+  var BOARD_ROAD = {overseas:'LONDON, 1998', band:'ESPLANADE HOTEL (SOUNDCHECK)', person:'THE PHONE BOX, 7PM', hometown:'STAYING ON (ALL STOPS)', none:'NOWHERE IN PARTICULAR'};
+  var rows = [
+    ['07:40','BRISBANE','1','ON TIME'],
+    ['08:15','TOOWOOMBA','2','ON TIME'],
+    ['09:30','ROMA','3','DELAYED'],
+    ['10:45','SYDNEY','4','ON TIME']
+  ];
+  var STEPS = [
+    function(){ rows[3][1] = BOARD_ROAD[V().road]; rows[3][3] = 'BOARDING'; return [3]; },
+    function(){ rows[2][1] = 'YOUR OLD STREET'; rows[2][3] = 'ON TIME'; rows[1][1] = 'SOMEWHERE YOU NEARLY WENT'; return [2,1]; },
+    function(){ rows[0][1] = 'HOME'; rows[0][2] = '1'; rows[0][3] = 'ON TIME'; document.getElementById('boardnote').style.display = 'block'; return [0]; }
+  ];
+  var W = [5,28,1,8];
+  var board = document.getElementById('board');
+  function cells(str, w){ var h=''; str = (str+Array(w+1).join(' ')).slice(0,w); for (var i=0;i<w;i++) h += '<span class="flap">'+(str[i]===' '?'&nbsp;':esc(str[i]))+'</span>'; return h; }
+  rows.forEach(function(r, i){
+    var div = document.createElement('div');
+    div.className = 'brow'; div.id = 'brow'+i;
+    div.innerHTML = '<span class="grp tm">'+cells(r[0],W[0])+'</span><span class="grp dst">'+cells(r[1],W[1])+'</span>'+
+      '<span class="lbl">PLAT</span><span class="grp pl">'+cells(r[2],W[2])+'</span><span class="grp st">'+cells(r[3],W[3])+'</span>';
+    board.appendChild(div);
+  });
+  var CH = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+  function flipTo(span, ch, delay){
+    var n = 3 + Math.floor(Math.random()*5), k = 0;
+    setTimeout(function tick(){
+      span.classList.remove('go'); void span.offsetWidth; span.classList.add('go');
+      if (k++ < n){ span.textContent = CH[Math.floor(Math.random()*CH.length)]; setTimeout(tick, 70); }
+      else span.innerHTML = ch === ' ' ? '&nbsp;' : esc(ch);
+    }, delay);
+  }
+  function update(i){
+    var r = rows[i], row = document.getElementById('brow'+i);
+    [['.dst',1],['.pl',2],['.st',3]].forEach(function(g){
+      var str = (r[g[1]]+Array(W[g[1]]+1).join(' ')).slice(0, W[g[1]]);
+      Array.prototype.forEach.call(row.querySelector(g[0]).children, function(span, ci){
+        var cur = span.textContent === ' ' ? ' ' : span.textContent;
+        if (cur !== str[ci]) flipTo(span, str[ci], ci*25);
+      });
+    });
+  }
+  var step = 0;
+  document.getElementById('refresh').addEventListener('click', function(){
+    if (step >= STEPS.length) return; // the board stays put
+    STEPS[step++]().forEach(update);
+  });
+}
+
+
+/* ---------- boarding pass (LORE.md section 6) ---------- */
+var PASS = {
+  sum:{style:'air', service:'FLIGHT OW 017', seat:'17A (WINDOW)', to:'THE ENDLESS SUMMER (ESM)', gate:['GATE','THE JETTY'], note:'Sunscreen recommended. Sunset not included.'},
+  nbh:{style:'bus', service:'ROUTE 17', seat:'17A (BACK LEFT, WHERE YOU ALWAYS SAT)', to:'THE NEIGHBOURHOOD (NBH)', gate:['STOP','THE SIDE GATE (IT STICKS)'], note:'Dinner is at six.'},
+  stn:{style:'rail', service:'SERVICE 0017', seat:'CARRIAGE C, SEAT 17A', to:'THE LAST STATION (LST)', gate:['PLATFORM','THE OTHER ONE'], note:'Mind the gap between who you were and who you are.'}
+};
+function f(label, val, wide){ return '<div class="f'+(wide?' wide':'')+'"><small>'+label+'</small><b>'+val+'</b></div>'; }
+function barcode(){
+  var w = [1,3,1,2,1,1,3,2,1,2,1,3,1,1,2,3,1,2,1,1,3,1,2,1,2,1,1,3,2,1,1,2,3,1,1,2,1,3,1,2];
+  return '<div class="barcode">'+w.map(function(x,i){ return '<i style="width:'+x+'px;'+(i%2?'background:transparent':'')+'"></i>'; }).join('')+'</div>';
+}
+function ticketHTML(id){
+  var p = PASS[id], v = V();
+  var party = {solo:'1 ADULT', partner:'2 ADULTS', family:'FAMILY', friend:'2 ADULTS'}[v.party];
+  var date = {seventeen:'THE SUMMER YOU WERE 17', house:'SCHOOL HOLIDAYS', changed:'THE YEAR BEFORE', now:'THIS YEAR (AS REQUESTED)'}[v.era];
+  var carry = {discman:'1&times; DISCMAN', key:'1&times; SPARE KEY', letter:'1&times; LETTER (UNPOSTED)', none:'NIL'}[v.keepsake];
+  var ret = S.extended ? 'OPEN (EXTENDED)' : {weekend:'MONDAY', fortnight:'OPEN, 14 DAYS', open:'OPEN', home:'CONFIRMED &#10003;'}[v.stay];
+  var name = S.name || '';
+  var head = '<div class="thead">OTHERWHERE TRAVEL CO.<span>'+p.service+'</span></div>';
+  var h = '<div class="ticket t-'+p.style+'" id="ticket">'+
+    (p.style === 'bus' ? '<div class="holes"><i></i><i></i><i></i><i></i><i></i></div>' : '')+
+    '<div class="tmain">'+head+
+      '<div class="route">'+f('FROM','HERE')+'<span class="arrow">&#9656;</span>'+f('TO',p.to)+'</div>'+
+      '<div class="tf">'+
+        '<div class="f wide"><small>PASSENGER</small><input class="pname" id="pname" maxlength="24" placeholder="TRAVELLER" value="'+esc(name)+'" aria-label="Passenger name" autocomplete="off"><b class="pprint" id="pprint">'+esc((name||'TRAVELLER').toUpperCase())+'</b></div>'+
+        f('SERVICE',p.service)+f('DATE',date)+f('CLASS',v.fare)+
+        f('SEAT',p.seat)+f(p.gate[0],p.gate[1])+f('BOARDING','WHEN YOU\'RE READY')+
+        f('PARTY',party)+f('CARRY-ON',carry)+f('RETURN',ret)+
+        (v.self ? f('ALSO TRAVELLING','1 (KNOWN TO PASSENGER)') : '')+
+        f('FARE','PREPAID (THIRD PARTY)')+
+      '</div>'+
+      (v.anchor ? '<div class="stamp">HOME HELD FOR YOU</div>' : '')+
+      '<div class="tnote">'+p.note+'</div>'+
+    '</div>'+
+    '<div class="tstub">'+
+      '<div class="f"><small>PASSENGER</small><b id="stubname">'+esc((name||'TRAVELLER').toUpperCase())+'</b></div>'+
+      '<div class="f"><small>SERVICE</small><b>'+p.service+'</b></div>'+
+      '<div class="f"><small>SEAT</small><b>'+p.seat+'</b></div>'+
+      (p.style === 'air' ? barcode() : '')+
+      '<p style="margin:4px 0 0"><i>Keep this stub. You\'ll want it on the way back.</i></p>'+
+    '</div>'+
+  '</div>';
+  return h;
+}
+
+function renderBooked(){
+  if (!S.booked || !DEST[S.dest]){ location.replace('#home'); return; }
+  var h = '<div class="pad"><h1>Booking confirmed.</h1><p>Thank you for travelling with Otherwhere.</p>'+
+    (S.extended ? '<p class="soft">Many guests extend. There\'s no rush to return.</p>' : '')+'</div>'+
+    '<div class="box"><div class="bh">A note from your consultant:</div><div class="bb consult">'+
+      'You\'ve booked a short stay in a life you didn\'t choose. Every Otherwhere journey is a return journey, and the way home is always open. While you\'re away, your own life will be held for you exactly as you left it: the washing on the line, the people who\'d notice. Most travellers tell us it looks different when they get back. Better lit.'+
+    '</div></div>'+
+    '<div class="flatlay">'+img('pass-flatlay.jpg','','r32')+ticketHTML(S.dest)+'</div>'+
+    '<div class="endbtns"><button class="btn big" id="print">Print boarding pass</button><br>'+
+      '<a class="linkbtn" href="#home-again">Or stay home this time</a></div>';
+  $main.innerHTML = h;
+  var input = document.getElementById('pname');
+  input.addEventListener('input', function(){
+    var n = input.value.replace(/\s+/g,' ').trim();
+    S.name = n; lsSet();
+    document.getElementById('stubname').textContent = (n || 'TRAVELLER').toUpperCase();
+    document.getElementById('pprint').textContent = (n || 'TRAVELLER').toUpperCase();
+  });
+  document.getElementById('print').addEventListener('click', function(){ window.print(); });
+}
+
+/* ---------- ending: "Or stay home this time" ---------- */
+function renderHomeAgain(){
+  var v = V();
+  var lines = ['Of course. We\'ll let them know.',
+    'Good choice. Between you and us, it\'s our most popular destination.',
+    v.anchor ? 'You asked to come home afterwards. You\'re already here.' : 'Welcome home. You\'re luckier than you think.'];
+  $main.innerHTML = '<div class="ending">'+img('ending-postcards.jpg','')+'<div class="pad lines" id="lines" aria-live="polite"></div></div>';
+  var box = document.getElementById('lines'), i = 0;
+  (function next(){
+    setTimeout(function(){
+      if (!document.body.contains(box)) return;
+      var p = document.createElement('p'); p.textContent = lines[i++]; box.appendChild(p);
+      if (i < lines.length) next();
+    }, i === 0 ? 1600 : 2200);
+  })();
+}
+
+
+/* ---------- Lost Property ---------- */
+function renderLost(){
+  var rows = [
+    ['017-A','One portable CD player. Disc still inside. Nobody remembers burning it.','discman'],
+    ['017-B','One brass key. Fits a back door that was painted shut in 2003.','key'],
+    ['017-C','One letter, sealed. Addressed in handwriting the recipient would know anywhere.','letter'],
+    ['017-D','One school jumper. Name tag unpicked, but carefully.'],
+    ['017-E','One Sunday afternoon, mostly intact. Smells of cut grass.'],
+    ['017-F','One umbrella. It never rained.']
+  ];
+  if (REVISIT) rows.unshift(['017-G','One life, held as left. Owner currently travelling. Please do not disturb.']);
+  var mine = S.booked ? S.keepsake : null;
+  var h = img('lostproperty.jpg','Lost property shelves')+
+    '<div class="pad"><h1>Lost Property Register</h1>'+
+    '<p>The following items were left behind on recent journeys. If something belongs to you, please contact our office during business hours.</p>'+
+    '<table class="reg"><tr><th>Ref</th><th>Item</th></tr>'+
+    rows.map(function(r){
+      return '<tr><td class="ref">'+r[0]+'</td><td>'+r[1]+(r[2] && r[2] === mine ? ' <span class="collected">COLLECTED</span>' : '')+'</td></tr>';
+    }).join('')+
+    '</table><p class="small grey" style="margin-top:8px">Unclaimed items are held indefinitely. Most owners never notice anything is missing.</p></div>';
+  $main.innerHTML = h;
+}
+
+
+/* ---------- revisit layer ---------- */
+var MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+function initials(name){
+  return name.split(' ').filter(Boolean).map(function(w){ return w.charAt(0).toUpperCase()+'.'; }).join('');
+}
+// The one real-world date on the site: the day after the first visit.
+function postcardHTML(id){
+  if (!REVISIT || S.dest !== id) return '';
+  var p = S.firstVisit.split('-'), d = new Date(+p[0], +p[1]-1, +p[2]+1);
+  // TODO: LORE.md gives no signature for a traveller who never typed a name; the initials are left out.
+  var sig = (S.name ? initials(S.name)+', ' : '')+'Seat 17A';
+  return '<div class="postcard"><div class="pstamp"></div><p class="pdate">'+d.getDate()+' '+MONTHS[d.getMonth()]+' '+d.getFullYear()+'</p>'+
+    '<p class="msg">Went. Loved it. Came home. Funny thing &mdash; home was the bit I couldn\'t stop telling people about.</p>'+
+    '<p class="msg" style="margin:0">&mdash; '+esc(sig)+'</p><div style="clear:both"></div></div>';
+}
+function cancelBooking(){
+  try { localStorage.removeItem(KEY); } catch(e){}
+  try { sessionStorage.clear(); } catch(e){}
+  S = {firstVisit: isoDate(new Date())}; REVISIT = false; // nothing saved until they act again
+  $main.innerHTML = '<div class="pad"><h1>Booking cancelled.</h1><p>Your room will be released.</p></div>';
+}
+
+/* ---------- router ---------- */
+function route(){
+  var hash = (location.hash || '#home').slice(1);
+  var parts = hash.split('/');
+  var page = parts[0] || 'home';
+  window.scrollTo(0,0);
+  switch(page){
+    case 'sum': case 'nbh': case 'stn': renderDest(page, parts[1] === 'review'); break;
+    case 'booked': renderBooked(); break;
+    case 'home-again': renderHomeAgain(); break;
+    case 'lost': renderLost(); break;
+    case 'cancel': cancelBooking(); break;
+    case 'quiz': quizPicks = []; renderQuiz(parts[1] === 'review'); break;
+    default: renderHome();
+  }
+  renderFooter();
+}
+window.addEventListener('hashchange', route);
+route();
+
+})();
+</script>
+</body>
+</html>
