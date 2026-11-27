@@ -612,7 +612,10 @@ function renderDest(id, toReview){
     d.fine(v)+'<div style="clear:both"></div></div></div>';
 
   h += '<div class="booknow"><button class="btn big" id="book">Book Now</button></div>';
+  if (S.quizDone && S.dest === id) h += alsoViewedHTML(id);
   h += '</div>';
+  S.viewed = S.viewed || [];
+  if (S.viewed.indexOf(id) < 0){ S.viewed.push(id); lsSet(); }
   $main.innerHTML = h;
 
   document.getElementById('book').addEventListener('click', function(){
@@ -628,6 +631,17 @@ function renderDest(id, toReview){
     window.addEventListener('touchstart', stop, {once:true}); window.addEventListener('wheel', stop, {once:true});
     [0, 300, 800, 1500].forEach(function(ms){ setTimeout(function(){ if (!moved && document.body.contains(t2)) t2.scrollIntoView(); }, ms); });
   }
+}
+
+// Results page only: the other two destinations, personalised like the rest. Viewing them doesn't change routing.
+function alsoViewedHTML(id){
+  return '<div class="box"><div class="bh">Travellers like you also viewed:</div><div class="bb">'+
+    ['sum','nbh','stn'].filter(function(k){ return k !== id; }).map(function(k){
+      var d = DEST[k];
+      return '<div class="special"><div class="thumb"><a href="#'+k+'">'+img(d.header, d.name)+'</a></div>'+
+        '<div><h3><a href="#'+k+'">'+d.name+'</a></h3><p class="sub" style="font-size:12px;margin:0">'+d.sub+'</p></div></div>';
+    }).join('')+
+  '</div></div>';
 }
 
 // Bedroom: room-a until highlight 1 has been seen, scrolled away and come back.
