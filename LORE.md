@@ -20,7 +20,7 @@ Otherwhere is a 1999 brochure that means every word, and is being kind to you th
 1. **Earnest, not ironic.** Write like a small agency proud of its new website. Warm, a bit daggy. Exclamation marks only on the homepage.
 2. **Concrete beats cosmic.** Wonder lives in specifics: a 20c lolly bag, a screen door, a desk lamp already warm. Never use "timeline", "multiverse" or "parallel" to explain anything. One deadpan throwaway is allowed, in the Last Station fine print.
 3. **Never explain.** The strangeness is stated as policy, in fine print, captions and asides. The agency thinks all of it is normal.
-4. **Kind before strange.** Every odd line should also be generous to the player. Unease comes from tenderness. The one darker thread (the buyer, section 7) lives only in small print, the pass, one ending line and the revisit, and is never confirmed.
+4. **Kind before strange, until checkout.** Every odd line should also be generous to the player. The booking flow (section 9) may be uncomfortable. The ending is always kind. The buyer is never confirmed on the main path; the staff intranet is the only place it becomes explicit.
 5. **A return is always available.** Guests may stay as long as they like, and some do, but nobody is ever kept. Every ending lands on home.
 
 **The voice in three sentences:**
@@ -172,7 +172,7 @@ Every Q9 answer implies a return. There is no "forever" option, by design.
 
 ## 4. Routing table
 
-Highest points wins. Checked across all 65,536 answer combinations at equal odds: Endless Summer 33%, Neighbourhood 35%, Last Station 31%.
+Highest points wins. Checked across all 327,680 answer combinations at equal odds: Endless Summer 33%, Neighbourhood 35%, Last Station 31%.
 
 **Tie-break (only among the tied destinations):** Q8's destination if it's one of them, otherwise Q4's if it's one of them, otherwise Neighbourhood, then Endless Summer, then Last Station. This always resolves. (Q8 C counts as STN for the tie-break; Q8 E and Q4 D have no destination.)
 
@@ -204,7 +204,7 @@ Highest points wins. Checked across all 65,536 answer combinations at equal odds
 
 ## 5. Destination pages
 
-Order on every page: headline, intro, highlights, gadget, testimonials, fine print, upsell box, Book button. Testimonial 2 is the full version of the homepage review and sits directly above the fine print, so the realisation lands just before booking.
+Order on every page: headline, intro, highlights, gadget, testimonials, fine print, Book button. Testimonial 2 is the full version of the homepage review and sits directly above the fine print, so the realisation lands just before booking.
 
 ### The Endless Summer
 
@@ -241,7 +241,7 @@ Order on every page: headline, intro, highlights, gadget, testimonials, fine pri
 
 **Fine print:** Prices quoted in 1998 Australian dollars. Sunscreen recommended; ageing not included. Guests may experience mild déjà vu, particularly near jukeboxes. The sun does not set, so please don't ask staff when it will. ★ `{{party_line}}` Otherwhere accepts no responsibility for guests meeting themselves on the foreshore. Please be kind; you were doing your best. Return transfers depart daily. Most guests take one eventually. Fares may be settled by a third party on the traveller's behalf.
 
-**Upsell box** (above Book Now, pre-ticked): ☑ Yes, extend my stay (complimentary). The sun's in no hurry, and neither are we.
+**Upsell box** (shown at booking step 4, pre-ticked): ☑ Yes, extend my stay (complimentary). The sun's in no hurry, and neither are we.
 
 ### The Neighbourhood
 
@@ -280,7 +280,7 @@ Order on every page: headline, intro, highlights, gadget, testimonials, fine pri
 
 **Fine print:** Accommodation is a single-storey brick-and-tile residence, approx. 1.2km from the shops. Guests may find their height marked on the laundry doorframe. Please don't correct the neighbours if they use a nickname you haven't heard in years; it upsets them. ★ `{{party_line}}` Your room has been prepared as you left it, not as you remember it. Some guests find this confronting. Otherwhere cannot guarantee which year the kitchen calendar will show. Dinner is at six. Fares may be settled by a third party on the traveller's behalf.
 
-**Upsell box** (above Book Now, pre-ticked): ☑ Yes, extend my stay (complimentary). Your room is yours as long as you like. Dinner's at six, breakfast's at seven.
+**Upsell box** (shown at booking step 4, pre-ticked): ☑ Yes, extend my stay (complimentary). Your room is yours as long as you like. Dinner's at six, breakfast's at seven.
 
 ### The Last Station
 
@@ -325,7 +325,7 @@ Order on every page: headline, intro, highlights, gadget, testimonials, fine pri
 
 **Fine print:** Onward connections are subject to availability and to who you were at the time. Otherwhere does not guarantee the line you didn't take was better, only that it was there. Platform announcements may use your childhood name. Timeline changes may incur a small administration fee. ★ `{{stay_line}}` The train home leaves from Platform 1 and has never once been late. Some guests choose to stay on at the other end. They send postcards, and they seem happy. They always ask after you. Fares may be settled by a third party on the traveller's behalf.
 
-**Upsell box** (above Book Now, pre-ticked): ☑ Yes, keep my ticket open (complimentary). Trains home run daily, whenever you're ready.
+**Upsell box** (shown at booking step 4, pre-ticked): ☑ Yes, keep my ticket open (complimentary). Trains home run daily, whenever you're ready.
 
 ★ `stay_line`: weekend → Long-weekend fares include a return seat, already booked. · fortnight → Weekly passes may be extended at the ticket window. · open → Open tickets stay valid until you've seen what you came to see. · home → Your return ticket has been printed first, as requested.
 
@@ -392,7 +392,7 @@ First-time players should feel only wonder. The buyer shows up in these places o
 | Where | Plant |
 | --- | --- |
 | Boarding pass | FARE: PREPAID (THIRD PARTY) |
-| Upsell box, all 3 destinations | A pre-ticked "extend my stay (complimentary)" box above Book Now. Left ticked, the pass RETURN reads OPEN (EXTENDED). |
+| Upsell box, booking step 4 | A pre-ticked "extend my stay (complimentary)" box. Left ticked, the pass RETURN reads OPEN (EXTENDED). |
 | Book Now, box still ticked | One soft extra line: "Many guests extend. There's no rush to return." |
 | Fine print, all 3 | "Fares may be settled by a third party on the traveller's behalf." |
 | Ending | After "Or stay home this time": "Of course. We'll let them know." |
@@ -432,7 +432,7 @@ After Book Now, three short beats:
 
 1. **Booking confirmed.** Thank you for travelling with Otherwhere.
 2. **A note from your consultant:** You've booked a short stay in a life you didn't choose. Every Otherwhere journey is a return journey, and the way home is always open. While you're away, your own life will be held for you exactly as you left it: the washing on the line, the people who'd notice. Most travellers tell us it looks different when they get back. Better lit.
-3. **Two buttons:** "Print boarding pass" (share) and, smaller underneath, "Or stay home this time". The second leads to a short pause, then: "Of course. We'll let them know." Then: "Good choice. Between you and us, it's our most popular destination." Then: "Welcome home. You're luckier than you think."
+3. **Two buttons:** "Share boarding pass ▸" and, smaller underneath, "Or stay home this time ▸". The full stay-home sequence is in section 9, The new ending.
 
 ★ If `anchor=1`, the last line becomes: "You asked to come home afterwards. You're already here."
 
@@ -527,6 +527,196 @@ v1 needs 20 images: 14 base scenes plus 6 edits (1 revisit team photo, 1 midnigh
 | `pass-flatlay.jpg` (1200×800) | Boarding pass screen background | Flat lay on a laminex table: ticket wallet, sunglasses, a portable CD player with headphones, a brass key, a sealed envelope |
 | `ending-postcards.jpg` | Ending screen | Postcard spinner rack outside a newsagent, sun-faded postcards of beaches and suburbs, one slot empty |
 | `lostproperty.jpg` | Lost Property header | Shelves in a small lost property office: umbrellas, a folded school jumper, a cassette, a brass key, a sealed envelope, luggage tags with blank labels |
+
+## 9. v1.1: the hybrid expansion
+
+v1.1 stretches a 2-minute path to about 6–8 minutes and adds a deep end for diggers. It follows the Spirited Away shape: charm, then something's off, then real unease, then a warm release. Where this section conflicts with earlier sections, this section wins.
+
+### The four beats
+
+| Beat | Where | Feeling |
+| --- | --- | --- |
+| 1. Shopfront | Homepage, Q1–5, destination page | Wonder and nostalgia, played straight |
+| 2. Something's off | Q6–9, gadgets, Testimonial 2, surreal drift, also-viewed | Recognition |
+| 3. Pressure | Booking flow | Genuine discomfort: someone wants this booking to go through |
+| 4. Release | Stay home ending | You refuse, go home, warmth |
+| Deep end | Footer pages, guestbook, hidden URLs, staff intranet, revisit | Real unease for diggers, then pathos |
+
+The threat is always being replaced while you're away, never anything happening to you. Every return is honoured, and the deep end says so outright.
+
+### Changes to existing sections
+
+- **Tone rule 4** becomes: Kind before strange, until checkout. The booking flow may be uncomfortable. The ending is always kind.
+- **Upsell box** moves from the destination pages to booking step 4. Each destination keeps its own upsell wording (section 5). The third-party fine print line stays on the destination pages.
+- **Print boarding pass** becomes **Share boarding pass ▸**: the phone's share sheet with a PNG of the ticket, falling back to an image download, and print on desktop.
+- **"Or stay home this time ▸"** becomes a proper secondary button, smaller than Share but clearly a choice.
+- **Section 4:** the total is 327,680 combinations (Q8 has five answers). Percentages are unchanged.
+- **New state:** `viewed[]`, `insurance`, `extend`, `home`, `guestbook`, `driftYear`, `staffUnlocked`.
+
+**Playtime target:** main path 6–8 minutes; diggers 15+.
+
+### The booking flow (beat 3)
+
+Four screens between Book Now and the confirmation. A 1999 progress bar reads "Step N of 4"; on step 4 it flickers to "Step 5 of 4" for half a second. Each screen has Continue ▸ and a small ◂ Back. Nothing typed here is saved or sent.
+
+**Step 1: Choose your seat.** "Please select your preferred seat. Window seats are popular on this route." A seat map, 6 across by 20 rows. Every seat is shaded Occupied except 17A, which glows teal and is already selected. Tapping an occupied seat shows: "Occupied (you)." After five taps: "All other seats are held by previous bookings."
+
+**Step 2: Travel insurance.** "Protect your journey. Choose a level of cover."
+
+- ○ **Basic.** Lost luggage and delays. Free.
+- ○ **Comprehensive.** Lost luggage, delays and second thoughts. Free.
+- ● **Premium** (pre-selected). All of the above, plus a qualified stand-in to look after things at home while you're away. Free.
+
+Small print: "Stand-ins are fully briefed and know where everything is." Choosing Basic shows: "Are you sure? Most travellers choose Premium." Continue works either way.
+
+**Step 3: Your details.** All optional.
+
+- **Dietary requirements** — placeholder: "e.g. Mum's spag bol, if available"
+- **Emergency contact: someone who'd notice you were gone** — placeholder: "Name". Once typed: "Thank you. We'll make sure they're looked after." Left blank: "That's all right. Someone will notice."
+- **Special requests** — placeholder: "Anything you'd like waiting for you"
+
+Small print: "Your details stay on this computer. We already have a copy."
+
+**Step 4: Payment.** "Payment received with thanks."
+
+| | |
+| --- | --- |
+| Fare | $0.00 |
+| Paid by | ACCOUNT 0017 (THIRD PARTY) |
+| Balance | NIL |
+
+"Your fare was settled in advance by someone who'd very much like you to enjoy your stay." Then the destination's upsell box (section 5), pre-ticked. Unticking shows one line, and the untick sticks: "Are you sure? Your stand-in has been so looking forward to it." Button: **Confirm booking ▸**. "Many guests extend. There's no rush to return." shows on the confirmation screen if the box was left ticked.
+
+### The new ending (beat 4)
+
+The confirmation screen stays as built, with **Share boarding pass ▸** and **Or stay home this time ▸**. Staying home plays one line at a time over the postcards image, with the screen dimming slightly:
+
+1. "Of course. We'll let them know."
+2. ★ Only if Premium was chosen or the box was left ticked: "Your stand-in will be disappointed. They'll manage."
+3. "Good choice. Between you and us, it's our most popular destination."
+4. "Welcome home. You're luckier than you think." (`anchor=1`: "You asked to come home afterwards. You're already here.")
+
+Then the homepage returns, a shade warmer (the sepia lifts), and the visitor counter reads 000001. Sets `home=1`.
+
+### Travellers like you also viewed (beat 2)
+
+Below the Book button on the results page: "Travellers like you also viewed:" with two cards for the other destinations, fully personalised. Viewing them doesn't change routing. Every page's Testimonial 2 carries the same "Guest no. 0017", which is its own clue for anyone who visits all three.
+
+### Surreal drift (beat 2, never mentioned)
+
+- **Time drift.** After the quiz, each page view ticks the footer copyright and "Last updated" forward a year, from 1999 up to 2004. After four ticks, the buttons quietly gain a 2003-style gloss. Staying home resets it.
+- **Users online.** Footer line: "Users online: 1". After Q4 it reads 2. On Q7–9, half a second after the player taps, one answer they didn't pick briefly highlights, as if tapped by someone else. On desktop, a faint second cursor drifts over it instead.
+- **Bleed-through** (text only, no new images). The beach cam's MIDNIGHT caption adds: "Next train: 17 minutes." The street directory has a tiny label at its edge: "TO THE JETTY". The departure board's row 2 on refresh 2 reads THE NEIGHBOURHOOD, platform 17, instead of SOMEWHERE YOU NEARLY WENT.
+
+### Footer pages (deep end, level 1)
+
+**Terms & Conditions.** A long numbered list that starts dull and drifts.
+
+1. These terms apply to all bookings made through Otherwhere Travel Co. Pty Ltd ("the Agency").
+2. Prices are in Australian dollars and include GST where applicable.
+3. A booking is confirmed when the traveller receives a boarding pass.
+4. The Agency acts as agent only for accommodation and transport providers.
+5. Travellers must carry valid identification. Identification will be checked against the traveller you were.
+6. Luggage is limited to one item of sentimental value.
+7. The Agency is not liable for weather, delays or déjà vu.
+8. Travellers may meet people they know, and people they were. Please be polite to both.
+9. Return travel is guaranteed. The Agency cannot guarantee the traveller will want to use it.
+10. While a traveller is away, their life at home may be maintained by an approved stand-in.
+11. Stand-ins are vetted, briefed, and of identical height.
+12. Stand-ins may not alter the traveller's relationships, finances or haircut without written consent.
+13. Stand-ins must vacate the traveller's life on the traveller's return. Most do so cheerfully.
+14. Bookings may be paid for by a third party. The traveller is not entitled to know who.
+15. Extended stays are complimentary. The Agency is under no obligation to remind travellers they have one.
+16. These terms were last updated in 1999 and will be updated again later.
+17. If you have read this far, you are the kind of traveller who comes home. Thank you.
+
+**FAQ.**
+
+- **Can I visit more than one destination?** Yes, though most travellers find one is plenty.
+- **Will I remember my holiday?** Most travellers remember the feeling. Some remember a song.
+- **Can I bring my family?** Your family will be there. They may be slightly different. Everyone is lovely.
+- **What happens to my life while I'm away?** It's held exactly as you left it. Premium cover includes a stand-in.
+- **Who are the stand-ins?** Former travellers, mostly. They're very good with names.
+- **Why is the visitor counter broken?** It isn't.
+- **How do I contact my consultant?** You already know them.
+- **What's your most popular destination?** Home. It always has been.
+
+**Contact Us.** Name and message fields, Send ▸. On send: "Thank you. A consultant will be in touch." A second later, an auto-reply line: "We received your message yesterday." Office hours: 9–5, Monday to Friday, 1999.
+
+**Privacy.** "We collect nothing. Everything we know about you, you told us, or we already knew."
+
+### Guestbook
+
+Footer link: "Sign our Guestbook!" Six entries, newest first:
+
+- "Can whoever's living at my place please water the ferns." — Trev, Townsville, 1/3/99
+- "Came home. House smelled different. Better, I think." — K., 28/2/99
+- "Great site!! Booked the Summer one. Back next week. Probably." — Shazza, Hervey Bay, 3/2/99
+- "The rail one made me ring my brother. First time in years. Thanks Otherwhere." — Lyn, Bundaberg, 22/1/99
+- "Does anyone know if Room 17 is available for long stays? Asking for a friend." — (no name), 17/1/99
+- "Met myself at the kiosk. We get on really well." — Dave R., Mackay, 9/12/98
+
+The player can sign with a name and message. Their entry goes on top, dated today's day and month in 1999. On a revisit, a reply sits under it: "Thanks for coming. We kept your seat warm. — 0017"
+
+### Hidden URLs and source comments (deep end, level 2)
+
+Hash routes, since it's one file.
+
+**View-source comments** in the `<head>`:
+
+- `<!-- TODO (Margaret): fix the visitor counter. Ignore that, it's working. -->`
+- `<!-- staff login moved to #staff. pw is the account number. don't write it down -->`
+- `<!-- note to web guy: please stop adding a seventh person to the team photo -->`
+
+**`#room17`:** `room-a` and one line: "Your room is ready whenever you are." On a revisit: "Your room was used while you were away. It's been cleaned."
+
+### The staff intranet (deep end, level 3)
+
+**`#staff`:** a grey 1999 intranet in Times New Roman. "OTHERWHERE STAFF ONLY · Authorised personnel." One field: Account number. It accepts 0017, 017 or 17. Wrong answer: "Access denied. If you are a traveller, please return to the homepage." The clues to find it: licence no. 2TA 0017, Guest no. 0017, Paid by ACCOUNT 0017, and the source comment. Four tabs:
+
+**Noticeboard**
+
+- "Morning tea Friday. Margaret's bringing lamingtons. Please stop asking which Margaret."
+- "Reminder: never tell a traveller who paid. It upsets them, and it upsets the client more."
+- "December stand-in roster is up. Several of you are standing in for yourselves. Please don't swap shifts."
+- "Lost Property is full again. Unclaimed afternoons go on the back shelf."
+
+**Memos**
+
+- **From Sales, re: extended stays.** "Uptake on the pre-ticked box is up 40% since we moved it to checkout. Please don't call it a trap in front of travellers. It's a courtesy."
+- **From Margaret, re: the 0017 account.** "The client rang again, asking whether the traveller has booked yet. I told them what I tell all of them: the traveller decides. They cried a bit. I gave them a biscuit."
+- **From Management, re: returns.** "Every return journey is honoured, no exceptions. If a traveller wants to come home, the stand-in goes back to their own life. We are a travel agency, not a removalist."
+
+**Account 0017**
+
+CLIENT FILE · ACCOUNT 0017 · Status: WAITING
+
+| | |
+| --- | --- |
+| Client | [REDACTED] ★ (shows the player's initials if a name was given) |
+| Handwriting sample | "Please. I just want to see what it's like." (same handwriting font as the revisit postcard) |
+| Requested | Their Tuesdays. Their kitchen. The people who'd notice. |
+| Paid | In full, in advance. |
+| Consultant notes | Client is from a harder line. Not a bad person, just had a rougher run. Keeps asking whether the traveller knows how lucky they are. I said probably not. Most don't. |
+| Outcome | ★ Pending. If `home=1`: "Traveller declined. Client informed. Client said, 'Good. Someone should get to keep it.' Refund issued." |
+
+**Staff**
+
+| No. | Name | Why they stayed |
+| --- | --- | --- |
+| 0003 | Margaret | Came for a weekend in 1987. Liked the filing. |
+| 0009 | Des | Missed my train on purpose. Still catch it most Christmases. |
+| 0011 | Priya | I'm the one who came back, then came back again. |
+| 0012 | Col | Stand-in coordinator. Good with names. Better with faces. |
+| 0014 | Bev | Lost Property. I find things people didn't know they'd lost. |
+| 0015 | Lenny | Started out as a client. Now I'm the one who explains the box. |
+| 0017 | — | Vacancy. ★ On a revisit: "Starts soon." If `home=1`: "Position withdrawn." |
+
+### Guard rails for v1.1
+
+- The scariest thing the site ever says is that someone wanted your life. It never says anything happens to you.
+- The buyer is sad, not evil. The deep end ends in pathos, and choosing home is rewarded everywhere it can be (the Outcome row, the withdrawn vacancy, the warmer homepage).
+- No form here ever sends anything. Nothing typed in the booking flow is saved, except the guestbook entry, in localStorage.
 
 ## Parked for v2
 

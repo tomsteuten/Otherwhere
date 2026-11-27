@@ -32,6 +32,19 @@ All in `/img/`, filenames listed in LORE.md section 8. If a file is missing, sho
 6. Lost Property page
 7. Revisit layer and "Cancel my booking" reset
 
+## v1.1 build order (LORE.md section 9)
+
+Section 9 wins wherever it conflicts with earlier sections.
+
+1. Booking flow (4 steps) and the upsell box move to step 4
+2. New ending: Share boarding pass (Web Share API + PNG, download fallback, print on desktop) and the stay-home sequence
+3. "Travellers like you also viewed"
+4. Surreal drift: time drift, users online, bleed-through lines
+5. Footer pages: Terms & Conditions, FAQ, Contact Us, Privacy
+6. Guestbook
+7. Hidden URLs and view-source comments
+8. Staff intranet (#staff)
+
 ## Safety line
 
 Staying must never read as leaving life or death. No self-harm, suicide or "not waking up" framing. Every ending lands on home.
