@@ -91,6 +91,10 @@ body.gloss .btn:active{background:linear-gradient(#dccb9c,#efe4c6)}
 .quiz .ans{display:block;width:100%;text-align:left;margin:0 0 6px;font:12px Verdana,Geneva,sans-serif;color:var(--ink);background:#fff;border:1px solid var(--rule);padding:8px 8px 8px 30px;cursor:pointer;position:relative}
 .quiz .ans:hover,.quiz .ans:focus{background:var(--teal-l);border-color:var(--teal)}
 .quiz .ans.picked,.quiz .ans.ghost{background:var(--teal-l);border-color:var(--teal)}
+.quiz .ans.ghost{box-shadow:inset 1px 1px 3px rgba(0,0,0,.3)}
+.ghosttouch{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:rgba(40,36,30,.2);box-shadow:0 0 0 1px rgba(40,36,30,.12);pointer-events:none;transform:scale(.5);animation:press .18s ease-out forwards;transition:opacity .35s}
+.ghosttouch.lift{opacity:0}
+@keyframes press{to{transform:scale(1)}}
 .ghostcur{position:absolute;z-index:50;pointer-events:none;opacity:.35;transition:left .75s ease-out,top .75s ease-out,opacity .3s}
 .quiz .ans b{position:absolute;left:8px;top:8px;color:var(--teal);font-family:Georgia,serif}
 .note{border:1px solid var(--rule);background:#fff5d6;padding:6px 8px;margin:0 0 10px;font-size:11px}
@@ -346,8 +350,22 @@ function isoDate(d){ return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)
 var S = lsGet();
 if ('extended' in S && !('extend' in S)){ S.extend = S.extended; delete S.extended; } // v1 saves
 if (!S.firstVisit){ S.firstVisit = isoDate(new Date()); lsSet(); }
-// A revisit is any new browser session after a booking was made.
-var REVISIT = !!S.booked && ssGet('ow-booked') !== '1';
+// Visits. A new visit starts with a new browser session, or when the player comes back after
+// 30 minutes away (phones keep tabs, and their sessions, alive for days).
+// A revisit is any visit after the one in which the booking was made.
+var VISIT_GAP = 30*60*1000, touchedThisLoad = false;
+function touchVisit(){
+  var t = Date.now(), fresh = !touchedThisLoad && ssGet('ow-live') !== '1';
+  touchedThisLoad = true;
+  if (!S.visitNo || fresh || (S.lastSeen && t - S.lastSeen > VISIT_GAP)){
+    S.visitNo = (S.visitNo || 0) + 1; S.lastSeen = t; ssSet('ow-live','1'); lsSet();
+    return true;
+  }
+  if (t - (S.lastSeen || 0) > 60000){ S.lastSeen = t; lsSet(); }
+  return false;
+}
+function isRevisit(){ return !!S.booked && S.visitNo > (S.bookedVisit || 0); }
+var REVISIT = false; // set on every route
 
 /* ---------- helpers ---------- */
 var $main = document.getElementById('main');
@@ -383,11 +401,17 @@ function renderFooter(){
 }
 
 /* ---------- surreal drift (LORE.md section 9, never mentioned) ---------- */
-// After the quiz, each page view ticks the footer year forward, 1999 up to 2004. Staying home resets it.
+// After the quiz, the first view of each destination or footer page ticks the footer year forward,
+// 1999 up to 2004, so the main path drifts a year or two and the gloss (2003) waits for diggers.
+// The booking flow doesn't tick. Staying home resets it.
+var DRIFT_PAGES = ['sum','nbh','stn','terms','faq','contact','privacy','lost','guestbook'];
 function tickDrift(page){
-  if (!S.quizDone || S.home || page === 'home-again') return;
-  var y = S.driftYear || 1999;
-  if (y < 2004){ S.driftYear = y + 1; lsSet(); }
+  if (!S.quizDone || S.home || DRIFT_PAGES.indexOf(page) < 0) return;
+  S.driftSeen = S.driftSeen || [];
+  if (S.driftSeen.indexOf(page) > -1) return;
+  S.driftSeen.push(page);
+  S.driftYear = Math.min(2004, (S.driftYear || 1999) + 1);
+  lsSet();
 }
 
 /* ---------- homepage ---------- */
@@ -573,9 +597,15 @@ function someoneElse(btns, picked, done){
       setTimeout(function(){ cur.style.opacity = '0'; }, 1000);
       setTimeout(function(){ cur.remove(); done(); }, 1300);
     } else {
+      // A fingertip presses an answer the player didn't pick.
+      var r2 = t.getBoundingClientRect(), dot = document.createElement('span');
+      dot.className = 'ghosttouch';
+      dot.style.left = Math.round(r2.width*(0.55 + Math.random()*0.3))+'px';
+      dot.style.top = Math.round(r2.height*0.5)+'px';
+      t.appendChild(dot);
       t.classList.add('ghost');
-      setTimeout(function(){ t.classList.remove('ghost'); }, 450);
-      setTimeout(done, 750);
+      setTimeout(function(){ t.classList.remove('ghost'); dot.classList.add('lift'); }, 800);
+      setTimeout(done, 1250);
     }
   }, 500);
 }
@@ -752,7 +782,7 @@ function initRoomSwap(keepsake){
 function bookNow(id, extend, insurance){
   S.booked = true; S.dest = id; S.extend = !!extend; S.insurance = insurance; S.home = 0; S.keepsake = V().keepsake;
   delete S.extended;
-  lsSet(); ssSet('ow-booked','1');
+  S.bookedVisit = S.visitNo; lsSet();
   location.hash = '#booked';
 }
 
@@ -1308,7 +1338,7 @@ function renderHomeAgain(){
   if (S.insurance === 'premium' || S.extend) lines.push('Your stand-in will be disappointed. They\'ll manage.');
   lines.push('Good choice. Between you and us, it\'s our most popular destination.');
   lines.push(v.anchor ? 'You asked to come home afterwards. You\'re already here.' : 'Welcome home. You\'re luckier than you think.');
-  S.home = 1; S.driftYear = 1999; lsSet();
+  S.home = 1; S.driftYear = 1999; S.driftSeen = []; lsSet();
   $main.innerHTML = '<div class="ending" id="ending">'+img('ending-postcards.jpg','')+'<div class="dim"></div><div class="lines" id="lines" aria-live="polite"></div></div>';
   var box = document.getElementById('lines'), ending = document.getElementById('ending'), i = 0;
   setTimeout(function(){ ending.classList.add('dimmed'); }, 50);
@@ -1404,7 +1434,7 @@ function renderGuestbook(){
   h += '<div class="box" style="margin:0"><div class="bb">';
   if (g){
     // On a later visit, someone has replied.
-    var reply = ssGet('ow-gb') === '1' ? '' : '<p class="gbreply">Thanks for coming. We kept your seat warm. &mdash; 0017</p>';
+    var reply = S.visitNo <= (g.visit || 0) ? '' : '<p class="gbreply">Thanks for coming. We kept your seat warm. &mdash; 0017</p>';
     h += gbEntry(g.msg, (g.name || '(no name)')+', '+g.date, reply);
   }
   h += GUESTBOOK.map(function(e){ return gbEntry(e[0], e[1]); }).join('')+'</div></div></div>';
@@ -1414,8 +1444,8 @@ function renderGuestbook(){
     var msg = document.getElementById('g-msg').value.replace(/\s+/g,' ').trim();
     if (!msg){ document.getElementById('g-msg').focus(); return; }
     var d = new Date();
-    S.guestbook = {name: document.getElementById('g-name').value.replace(/\s+/g,' ').trim(), msg: msg, date: d.getDate()+'/'+(d.getMonth()+1)+'/99'};
-    lsSet(); ssSet('ow-gb','1');
+    S.guestbook = {name: document.getElementById('g-name').value.replace(/\s+/g,' ').trim(), msg: msg, date: d.getDate()+'/'+(d.getMonth()+1)+'/99', visit: S.visitNo};
+    lsSet();
     renderGuestbook();
   });
 }
@@ -1542,6 +1572,7 @@ function route(){
   var parts = hash.split('/');
   var page = parts[0] || 'home';
   window.scrollTo(0,0);
+  touchVisit(); REVISIT = isRevisit();
   tickDrift(page);
   switch(page){
     case 'sum': case 'nbh': case 'stn': renderDest(page, parts[1] === 'review'); break;
@@ -1565,6 +1596,13 @@ function route(){
   document.body.classList.toggle('staff', page === 'staff');
 }
 window.addEventListener('hashchange', route);
+// Coming back to a tab that was left open: a new visit quietly redraws the homepage.
+document.addEventListener('visibilitychange', function(){
+  if (document.visibilityState !== 'visible' || !touchVisit()) return;
+  var page = (location.hash || '#home').slice(1).split('/')[0] || 'home';
+  if (page === 'home') route(); else { REVISIT = isRevisit(); renderFooter(); }
+});
+['pointerdown','keydown'].forEach(function(ev){ document.addEventListener(ev, touchVisit, {passive:true}); });
 route();
 
 })();
