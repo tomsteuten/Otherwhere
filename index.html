@@ -76,6 +76,16 @@ a.btn:visited{color:var(--teal-d)}
 .review{font-family:Georgia,"Times New Roman",serif;font-size:14px;font-style:italic}
 .office{float:right;width:42%;margin:0 0 6px 8px}
 
+/* quiz */
+.quiz .prog{font-size:10px;color:var(--grey);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px}
+.quiz .bar{height:6px;border:1px solid var(--rule);background:#fff;margin:0 0 10px}
+.quiz .bar i{display:block;height:100%;background:var(--teal)}
+.quiz .helper{font-size:11px;color:var(--grey);font-style:italic;margin:-2px 0 8px}
+.quiz .ans{display:block;width:100%;text-align:left;margin:0 0 6px;font:12px Verdana,Geneva,sans-serif;color:var(--ink);background:#fff;border:1px solid var(--rule);padding:8px 8px 8px 30px;cursor:pointer;position:relative}
+.quiz .ans:hover,.quiz .ans:focus{background:var(--teal-l);border-color:var(--teal)}
+.quiz .ans b{position:absolute;left:8px;top:8px;color:var(--teal);font-family:Georgia,serif}
+.note{border:1px solid var(--rule);background:#fff5d6;padding:6px 8px;margin:0 0 10px;font-size:11px}
+
 /* footer */
 #foot{border-top:3px double var(--teal);background:var(--beige);padding:10px;font-size:10px;color:var(--grey);text-align:center;margin-top:14px}
 #foot .links a,#foot .links span{color:var(--link)}
@@ -201,12 +211,125 @@ function special(id, file, name, line, price){
     '<div><h3><a href="#'+id+'">'+name+'</a></h3><p>'+line+' <span class="price">'+price+'</span></p></div></div>';
 }
 
+
+/* ---------- quiz (LORE.md section 3) ---------- */
+// Each answer: [text, points, vars]
+var QUIZ = [
+  {q:"Who's travelling?", a:[
+    ['Just me',{STN:1},{party:'solo'}],
+    ['Me and my partner',{SUM:1},{party:'partner'}],
+    ['The whole family',{NBH:1},{party:'family'}],
+    ['Me and a mate',{SUM:1},{party:'friend'}]]},
+  {q:'Your ideal holiday pace?', a:[
+    ['Lie on a beach and do nothing',{SUM:1},{}],
+    ['Wander about and get a bit lost',{STN:1},{}],
+    ['Catch up with people, eat well',{NBH:1},{}],
+    ['Anything with a good train trip',{STN:1},{}]]},
+  {q:'Budget?', a:[
+    ["Whatever's cheapest",{},{fare:'ECONOMY'}],
+    ['Mid-range, nothing fancy',{},{fare:'ECONOMY'}],
+    ["I've been saving for this",{},{fare:'FIRST'}],
+    ["I'll know it's worth it when I see it",{},{fare:'STANDBY'}]]},
+  {q:'Preferred travel year?', helper:'Most travellers choose a year they remember fondly.', a:[
+    ['The summer I was seventeen',{SUM:2},{era:'seventeen'}],
+    ['Before the house was sold',{NBH:2},{era:'house'}],
+    ['The year everything changed',{STN:2},{era:'changed'}],
+    ['This year is fine, thanks',{},{era:'now',sceptic:1}]]},
+  {q:'Choose one carry-on item.', helper:'Luggage allowance is strictly one item of sentimental value.', a:[
+    ['A Discman and one CD',{SUM:1},{keepsake:'discman'}],
+    ['A spare key I never gave back',{NBH:1},{keepsake:'key'}],
+    ['A letter I never posted',{STN:1},{keepsake:'letter'}],
+    ["Nothing. I'd like to travel light.",{},{keepsake:'none'}]]},
+  {q:'Which would make the best souvenir?', a:[
+    ["A song I can't quite remember",{SUM:1},{souvenir:'song'}],
+    ["A recipe in someone's handwriting",{NBH:1},{souvenir:'recipe'}],
+    ['A ticket for a journey I never took',{STN:1},{souvenir:'ticket'}],
+    ['A photograph of tomorrow',{SUM:1},{souvenir:'photo'}]]},
+  {q:'Who would you like to run into?', a:[
+    ['Old friends, exactly as they were',{SUM:2},{}],
+    ['Neighbours who still know my name',{NBH:2},{}],
+    ['Someone I almost knew',{STN:2},{}],
+    ["Myself, if that's allowed",{NBH:1},{self:1}]]},
+  {q:"Which road didn't you take?", helper:'This helps us find your nearest departure point.', a:[
+    ['The move overseas',{STN:2},{road:'overseas'}],
+    ['The band (or the art, or the thing I was good at)',{SUM:2},{road:'band'}],
+    ["The person I didn't call back",{STN:1,SUM:1},{road:'person'}],
+    ['Staying in my hometown',{NBH:2},{road:'hometown'}],
+    ["None, really. I'm happy where I am.",{NBH:1},{road:'none'}]]},
+  {q:'How long will you be staying?', a:[
+    ['A long weekend',{SUM:1},{stay:'weekend'}],
+    ['A week, maybe two',{NBH:1},{stay:'fortnight'}],
+    ["Until I've seen what I came to see",{STN:1},{stay:'open'}],
+    ["I'd like to come home afterwards, please",{NBH:1},{stay:'home',anchor:1}]]}
+];
+// Defaults for browsing without the quiz (LORE section 4).
+// TODO: LORE gives no browsing default for era or fare; 'now' and 'ECONOMY' are used.
+var DEFAULTS = {party:'solo', fare:'ECONOMY', era:'now', sceptic:0, keepsake:'none', souvenir:'photo', self:0, road:'none', stay:'home', anchor:0};
+var Q4_DEST = ['SUM','NBH','STN',null];
+var Q8_DEST = ['STN','SUM','STN','NBH',null];
+
+// picks: array of 9 answer indexes. Returns {dest, vars}.
+function scoreQuiz(picks){
+  var pts = {SUM:0,NBH:0,STN:0}, vars = {};
+  for (var k in DEFAULTS) vars[k] = DEFAULTS[k];
+  picks.forEach(function(ai, qi){
+    var a = QUIZ[qi].a[ai];
+    for (var d in a[1]) pts[d] += a[1][d];
+    for (var v in a[2]) vars[v] = a[2][v];
+  });
+  var max = Math.max(pts.SUM, pts.NBH, pts.STN);
+  var tied = ['SUM','NBH','STN'].filter(function(d){ return pts[d] === max; });
+  var dest;
+  if (tied.length === 1) dest = tied[0];
+  else {
+    var q8 = Q8_DEST[picks[7]], q4 = Q4_DEST[picks[3]];
+    if (q8 && tied.indexOf(q8) > -1) dest = q8;
+    else if (q4 && tied.indexOf(q4) > -1) dest = q4;
+    else dest = ['NBH','SUM','STN'].filter(function(d){ return tied.indexOf(d) > -1; })[0];
+  }
+  return {dest: dest.toLowerCase(), vars: vars, pts: pts};
+}
+window.__owScore = scoreQuiz; // exposed for testing only
+
+var quizPicks = [];
+function renderQuiz(fromReview){
+  var i = quizPicks.length;
+  var item = QUIZ[i];
+  var h = '<div class="pad quiz"><h1>Find your perfect destination</h1>';
+  if (fromReview && i === 0) h += '<div class="note">Full reviews are matched to your destination. Please complete our Destination Finder first.</div>';
+  h += '<div class="box" style="margin:0"><div class="bb">'+
+    '<div class="prog">Question '+(i+1)+' of '+QUIZ.length+'</div>'+
+    '<div class="bar"><i style="width:'+Math.round(i/QUIZ.length*100)+'%"></i></div>'+
+    '<h2>'+(i+1)+'. '+esc(item.q)+'</h2>'+
+    (item.helper ? '<p class="helper">'+esc(item.helper)+'</p>' : '');
+  item.a.forEach(function(a, ai){
+    h += '<button class="ans" data-a="'+ai+'"><b>'+'ABCDE'[ai]+'</b>'+esc(a[0])+'</button>';
+  });
+  h += '</div></div></div>';
+  $main.innerHTML = h;
+  Array.prototype.forEach.call($main.querySelectorAll('.ans'), function(btn){
+    btn.addEventListener('click', function(){
+      quizPicks.push(+btn.getAttribute('data-a'));
+      if (quizPicks.length < QUIZ.length){ renderQuiz(fromReview); window.scrollTo(0,0); }
+      else finishQuiz(fromReview);
+    });
+  });
+}
+function finishQuiz(fromReview){
+  var r = scoreQuiz(quizPicks);
+  S.vars = r.vars; S.quizDone = true; S.dest = r.dest; S.picks = quizPicks.slice();
+  lsSet();
+  quizPicks = [];
+  location.hash = '#'+r.dest+(fromReview ? '/review' : '');
+}
+
 /* ---------- router ---------- */
 function route(){
   var hash = (location.hash || '#home').slice(1);
   var parts = hash.split('/');
   var page = parts[0] || 'home';
   switch(page){
+    case 'quiz': quizPicks = []; renderQuiz(parts[1] === 'review'); break;
     default: renderHome();
   }
   renderFooter();
