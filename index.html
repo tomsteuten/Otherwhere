@@ -77,14 +77,42 @@ a.btn:visited{color:var(--teal-d)}
 .office{float:right;width:42%;margin:0 0 6px 8px}
 
 /* quiz */
-.quiz .prog{font-size:10px;color:var(--grey);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px}
-.quiz .bar{height:6px;border:1px solid var(--rule);background:#fff;margin:0 0 10px}
-.quiz .bar i{display:block;height:100%;background:var(--teal)}
+.quiz .prog,.book .prog{font-size:10px;color:var(--grey);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px}
+.quiz .bar,.book .bar{height:6px;border:1px solid var(--rule);background:#fff;margin:0 0 10px}
+.quiz .bar i,.book .bar i{display:block;height:100%;background:var(--teal)}
 .quiz .helper{font-size:11px;color:var(--grey);font-style:italic;margin:-2px 0 8px}
 .quiz .ans{display:block;width:100%;text-align:left;margin:0 0 6px;font:12px Verdana,Geneva,sans-serif;color:var(--ink);background:#fff;border:1px solid var(--rule);padding:8px 8px 8px 30px;cursor:pointer;position:relative}
 .quiz .ans:hover,.quiz .ans:focus{background:var(--teal-l);border-color:var(--teal)}
 .quiz .ans b{position:absolute;left:8px;top:8px;color:var(--teal);font-family:Georgia,serif}
 .note{border:1px solid var(--rule);background:#fff5d6;padding:6px 8px;margin:0 0 10px;font-size:11px}
+
+/* booking flow */
+.book h1{margin-top:4px}
+.bknav{display:flex;justify-content:space-between;align-items:center;margin:12px 0 4px}
+.bknav .linkbtn{font-size:11px}
+.seatmap{display:inline-block;border:1px solid var(--rule);background:#fff;padding:6px 8px;margin:4px 0 6px}
+.seatrow{display:flex;align-items:center;gap:3px;margin:0 0 3px}
+.seatrow .rn{font-size:9px;color:var(--grey);text-align:right;margin-right:2px}
+.seatrow.hd span{width:26px;text-align:center;font-size:9px;color:var(--grey)}
+.seatrow .rn,.seatrow.hd .rn{width:18px}
+.seatrow .aisle,.seatrow.hd .aisle{width:12px}
+.seat{width:26px;height:20px;padding:0;border:1px solid #b9ad8f;background:#d9cfb6;color:#8a826f;font:9px Verdana,Geneva,sans-serif;cursor:pointer;border-radius:0}
+.seat.mine{background:var(--teal);border-color:var(--teal-d);color:#fff;font-weight:bold;box-shadow:0 0 5px 1px #3fb0aa;animation:glow 1.6s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 9px 3px #3fb0aa}}
+.seatmsg{min-height:16px;font-size:11px;color:var(--red);margin:0 0 4px}
+.opts label{display:block;border:1px solid var(--rule);background:#fff;padding:7px 8px 7px 30px;margin:0 0 6px;position:relative;cursor:pointer}
+.opts input{position:absolute;left:8px;top:8px;margin:0;accent-color:var(--teal)}
+.warn{font-size:11px;color:var(--red);margin:0 0 6px;min-height:16px}
+.fld{margin:0 0 10px}
+.fld label{display:block;font-weight:bold;margin:0 0 3px}
+.fld input,.fld textarea{width:100%;font:12px Verdana,Geneva,sans-serif;border:2px inset #e4dccb;background:#fff;padding:4px 5px;color:var(--ink);border-radius:0}
+.fld textarea{height:60px;resize:vertical}
+.fld .note2{font-size:11px;font-style:italic;color:var(--teal);margin:3px 0 0;min-height:16px}
+table.pay{width:100%;border-collapse:collapse;background:#fff;font-size:11px;margin:6px 0 8px}
+table.pay td{border:1px solid var(--rule);padding:5px 6px}
+table.pay td:first-child{background:var(--beige-d);font-weight:bold;width:40%;font-size:10px;text-transform:uppercase;letter-spacing:1px}
+table.pay td:last-child{font-family:"Courier New",Courier,monospace;font-weight:bold}
+.book .upsell{margin:10px 0}
 
 /* destination pages */
 .results{background:var(--teal-l);border-bottom:1px solid var(--rule);padding:6px 10px;font-family:Georgia,"Times New Roman",serif;color:var(--teal-d);font-size:13px}
@@ -261,6 +289,7 @@ function ssSet(k,v){ try { sessionStorage.setItem(k,v); } catch(e){} }
 function isoDate(d){ return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2); }
 
 var S = lsGet();
+if ('extended' in S && !('extend' in S)){ S.extend = S.extended; delete S.extended; } // v1 saves
 if (!S.firstVisit){ S.firstVisit = isoDate(new Date()); lsSet(); }
 // A revisit is any new browser session after a booking was made.
 var REVISIT = !!S.booked && ssGet('ow-booked') !== '1';
@@ -571,14 +600,13 @@ function renderDest(id, toReview){
     (d.finePic ? '<div class="pic">'+img(d.finePic,'')+'</div>' : '')+
     d.fine(v)+'<div style="clear:both"></div></div></div>';
 
-  h += '<div class="upsell"><label><input type="checkbox" id="upsell" checked> <b>'+d.upsell[0]+'</b> '+d.upsell[1]+'</label></div>'+
-    '<div class="booknow"><button class="btn big" id="book">Book Now</button></div>';
+  h += '<div class="booknow"><button class="btn big" id="book">Book Now</button></div>';
   h += '</div>';
   $main.innerHTML = h;
 
   document.getElementById('book').addEventListener('click', function(){
     if (!S.quizDone){ location.hash = '#quiz'; return; }
-    bookNow(id, document.getElementById('upsell').checked);
+    startBooking(id);
   });
   if (id === 'nbh') initRoomSwap(v.keepsake);
   initGadget(id);
@@ -606,10 +634,124 @@ function initRoomSwap(keepsake){
   io.observe(wrap);
 }
 
-function bookNow(id, extended){
-  S.booked = true; S.dest = id; S.extended = !!extended; S.keepsake = V().keepsake;
+function bookNow(id, extend, insurance){
+  S.booked = true; S.dest = id; S.extend = !!extend; S.insurance = insurance; S.home = 0; S.keepsake = V().keepsake;
+  delete S.extended;
   lsSet(); ssSet('ow-booked','1');
   location.hash = '#booked';
+}
+
+
+/* ---------- booking flow (LORE.md section 9, beat 3) ---------- */
+// Four screens between Book Now and the confirmation. Nothing typed here is saved or sent:
+// choices live in memory (so Back works) and only the seat-free bits reach localStorage on confirm.
+var BK = null;
+function newBooking(id){ return {dest:id, insurance:'premium', extend:true, diet:'', contact:'', req:'', taps:0}; }
+function startBooking(id){ BK = newBooking(id); location.hash = '#book/1'; }
+function renderBook(n){
+  if (!BK){
+    if (!S.quizDone || !DEST[S.dest]){ location.replace('#home'); return; }
+    BK = newBooking(S.dest);
+    if (n !== 1){ location.replace('#book/1'); return; }
+  }
+  var d = DEST[BK.dest];
+  var h = '<div class="pad book"><div class="prog" id="bkprog">Step '+n+' of 4</div><div class="bar"><i style="width:'+(n*25)+'%"></i></div>';
+  if (n === 1){
+    h += '<h1>Choose your seat</h1><p>Please select your preferred seat. Window seats are popular on this route.</p>'+
+      '<div class="seatmap" id="seatmap"><div class="seatrow hd"><span class="rn"></span><span>A</span><span>B</span><span>C</span><span class="aisle"></span><span>D</span><span>E</span><span>F</span></div>';
+    for (var r = 1; r <= 20; r++){
+      h += '<div class="seatrow"><span class="rn">'+r+'</span>';
+      'ABCDEF'.split('').forEach(function(c, ci){
+        if (ci === 3) h += '<span class="aisle"></span>';
+        var mine = r === 17 && c === 'A';
+        h += '<button class="seat'+(mine ? ' mine' : '')+'" aria-label="'+r+c+'"'+(mine ? ' aria-pressed="true"' : '')+'>'+(mine ? '17A' : '')+'</button>';
+      });
+      h += '</div>';
+    }
+    h += '</div><p class="seatmsg" id="seatmsg" aria-live="polite"></p>';
+  } else if (n === 2){
+    var ins = [
+      ['basic','<b>Basic.</b> Lost luggage and delays. Free.'],
+      ['comprehensive','<b>Comprehensive.</b> Lost luggage, delays and second thoughts. Free.'],
+      ['premium','<b>Premium.</b> All of the above, plus a qualified stand-in to look after things at home while you\'re away. Free.']];
+    h += '<h1>Travel insurance</h1><p>Protect your journey. Choose a level of cover.</p><div class="opts">'+
+      ins.map(function(o){ return '<label><input type="radio" name="ins" value="'+o[0]+'"'+(BK.insurance === o[0] ? ' checked' : '')+'> '+o[1]+'</label>'; }).join('')+
+      '</div><p class="warn" id="inswarn" aria-live="polite">'+(BK.insurance === 'basic' ? 'Are you sure? Most travellers choose Premium.' : '')+'</p>'+
+      '<p class="fine">Stand-ins are fully briefed and know where everything is.</p>';
+  } else if (n === 3){
+    h += '<h1>Your details</h1><p class="grey">All optional.</p>'+
+      '<div class="fld"><label for="bk-diet">Dietary requirements</label><input id="bk-diet" autocomplete="off" placeholder="e.g. Mum\'s spag bol, if available" value="'+esc(BK.diet)+'"></div>'+
+      '<div class="fld"><label for="bk-contact">Emergency contact: someone who\'d notice you were gone</label><input id="bk-contact" autocomplete="off" placeholder="Name" value="'+esc(BK.contact)+'">'+
+        '<p class="note2" id="contactnote" aria-live="polite">'+(BK.contact ? 'Thank you. We\'ll make sure they\'re looked after.' : '')+'</p></div>'+
+      '<div class="fld"><label for="bk-req">Special requests</label><textarea id="bk-req" autocomplete="off" placeholder="Anything you\'d like waiting for you">'+esc(BK.req)+'</textarea></div>'+
+      '<p class="fine">Your details stay on this computer. We already have a copy.</p>';
+  } else {
+    h += '<h1>Payment</h1><p>Payment received with thanks.</p>'+
+      '<table class="pay"><tr><td>Fare</td><td>$0.00</td></tr><tr><td>Paid by</td><td>ACCOUNT 0017 (THIRD PARTY)</td></tr><tr><td>Balance</td><td>NIL</td></tr></table>'+
+      '<p>Your fare was settled in advance by someone who\'d very much like you to enjoy your stay.</p>'+
+      '<div class="upsell"><label><input type="checkbox" id="upsell"'+(BK.extend ? ' checked' : '')+'> <b>'+d.upsell[0]+'</b> '+d.upsell[1]+'</label>'+
+        '<p class="warn" id="upnote" style="margin:5px 0 0" aria-live="polite">'+(BK.extend ? '' : 'Are you sure? Your stand-in has been so looking forward to it.')+'</p></div>';
+  }
+  h += '<div class="bknav"><button class="linkbtn" id="bkback">&#9666; Back</button>'+
+    '<button class="btn big" id="bknext">'+(n === 4 ? 'Confirm booking &#9656;' : 'Continue &#9656;')+'</button></div></div>';
+  $main.innerHTML = h;
+
+  var next = function(){ location.hash = '#book/'+(n+1); };
+  document.getElementById('bkback').addEventListener('click', function(){ location.hash = n === 1 ? '#'+BK.dest : '#book/'+(n-1); });
+
+  if (n === 1){
+    var msg = document.getElementById('seatmsg');
+    Array.prototype.forEach.call(document.querySelectorAll('.seat:not(.mine)'), function(s){
+      s.addEventListener('click', function(){
+        BK.taps++;
+        msg.textContent = BK.taps >= 5 ? 'All other seats are held by previous bookings.' : 'Occupied (you).';
+      });
+    });
+  }
+  if (n === 2){
+    Array.prototype.forEach.call(document.querySelectorAll('input[name=ins]'), function(r){
+      r.addEventListener('change', function(){
+        BK.insurance = r.value;
+        document.getElementById('inswarn').textContent = r.value === 'basic' ? 'Are you sure? Most travellers choose Premium.' : '';
+      });
+    });
+  }
+  if (n === 3){
+    var c = document.getElementById('bk-contact'), note = document.getElementById('contactnote');
+    var BLANK = 'That\'s all right. Someone will notice.';
+    document.getElementById('bk-diet').addEventListener('input', function(){ BK.diet = this.value; });
+    document.getElementById('bk-req').addEventListener('input', function(){ BK.req = this.value; });
+    c.addEventListener('input', function(){
+      BK.contact = c.value;
+      note.textContent = c.value.trim() ? 'Thank you. We\'ll make sure they\'re looked after.' : '';
+    });
+    c.addEventListener('blur', function(){ if (!c.value.trim()) note.textContent = BLANK; });
+    next = function(){
+      // Left blank: say so, then carry on.
+      if (!c.value.trim() && note.textContent !== BLANK){
+        note.textContent = BLANK;
+        setTimeout(function(){ if (document.body.contains(note)) location.hash = '#book/4'; }, 1400);
+        return;
+      }
+      location.hash = '#book/4';
+    };
+  }
+  if (n === 4){
+    var prog = document.getElementById('bkprog');
+    // "Step 5 of 4", for half a second.
+    setTimeout(function(){
+      if (!document.body.contains(prog)) return;
+      prog.textContent = 'Step 5 of 4';
+      setTimeout(function(){ prog.textContent = 'Step 4 of 4'; }, 500);
+    }, 900);
+    var box = document.getElementById('upsell');
+    box.addEventListener('change', function(){
+      BK.extend = box.checked;
+      document.getElementById('upnote').textContent = box.checked ? '' : 'Are you sure? Your stand-in has been so looking forward to it.';
+    });
+    next = function(){ var b = BK; BK = null; bookNow(b.dest, b.extend, b.insurance); };
+  }
+  document.getElementById('bknext').addEventListener('click', function(){ next(); });
 }
 
 
@@ -834,7 +976,7 @@ function ticketHTML(id){
   var party = {solo:'1 ADULT', partner:'2 ADULTS', family:'FAMILY', friend:'2 ADULTS'}[v.party];
   var date = {seventeen:'THE SUMMER YOU WERE 17', house:'SCHOOL HOLIDAYS', changed:'THE YEAR BEFORE', now:'THIS YEAR (AS REQUESTED)'}[v.era];
   var carry = {discman:'1&times; DISCMAN', key:'1&times; SPARE KEY', letter:'1&times; LETTER (UNPOSTED)', none:'NIL'}[v.keepsake];
-  var ret = S.extended ? 'OPEN (EXTENDED)' : {weekend:'MONDAY', fortnight:'OPEN, 14 DAYS', open:'OPEN', home:'CONFIRMED &#10003;'}[v.stay];
+  var ret = S.extend ? 'OPEN (EXTENDED)' : {weekend:'MONDAY', fortnight:'OPEN, 14 DAYS', open:'OPEN', home:'CONFIRMED &#10003;'}[v.stay];
   var name = S.name || '';
   var head = '<div class="thead">OTHERWHERE TRAVEL CO.<span>'+p.service+'</span></div>';
   var h = '<div class="ticket t-'+p.style+'" id="ticket">'+
@@ -866,7 +1008,7 @@ function ticketHTML(id){
 function renderBooked(){
   if (!S.booked || !DEST[S.dest]){ location.replace('#home'); return; }
   var h = '<div class="pad"><h1>Booking confirmed.</h1><p>Thank you for travelling with Otherwhere.</p>'+
-    (S.extended ? '<p class="soft">Many guests extend. There\'s no rush to return.</p>' : '')+'</div>'+
+    (S.extend ? '<p class="soft">Many guests extend. There\'s no rush to return.</p>' : '')+'</div>'+
     '<div class="box"><div class="bh">A note from your consultant:</div><div class="bb consult">'+
       'You\'ve booked a short stay in a life you didn\'t choose. Every Otherwhere journey is a return journey, and the way home is always open. While you\'re away, your own life will be held for you exactly as you left it: the washing on the line, the people who\'d notice. Most travellers tell us it looks different when they get back. Better lit.'+
     '</div></div>'+
@@ -956,6 +1098,7 @@ function route(){
   window.scrollTo(0,0);
   switch(page){
     case 'sum': case 'nbh': case 'stn': renderDest(page, parts[1] === 'review'); break;
+    case 'book': renderBook(Math.min(4, Math.max(1, +parts[1] || 1))); break;
     case 'booked': renderBooked(); break;
     case 'home-again': renderHomeAgain(); break;
     case 'lost': renderLost(); break;
