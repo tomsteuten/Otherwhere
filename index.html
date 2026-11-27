@@ -213,8 +213,19 @@ table.pay td:last-child{font-family:"Courier New",Courier,monospace;font-weight:
 .t-rail .tnote{text-transform:none}
 .t-rail .tstub{border-top:1px dashed #1b1b1b;border-left:14px solid #9c2f25;text-align:center}
 .endbtns{margin:12px 10px;text-align:center}
-.endbtns .linkbtn{display:inline-block;margin-top:12px;font-size:11px}
-.ending .lines p{font-family:Georgia,"Times New Roman",serif;font-size:16px;color:var(--teal-d);margin:0 0 12px}
+.endbtns .btn+br+.btn{margin-top:12px;font-size:11px}
+.ending{position:relative;min-height:calc(100vh - 80px);overflow:hidden;background:var(--beige)}
+.ending>.ph{position:absolute;inset:0;border:0}
+.ending>.ph img{width:100%;height:100%;object-fit:cover}
+.ending>.ph.missing::after{top:12px;transform:none}
+.ending .dim{position:absolute;inset:0;background:#1d1a14;opacity:0;transition:opacity 4s ease}
+.ending.dimmed .dim{opacity:.38}
+.ending .lines{position:relative;padding:60px 18px 30px;max-width:520px;margin:0 auto}
+.ending .lines p{font-family:Georgia,"Times New Roman",serif;font-size:18px;line-height:1.4;color:#fffaf0;text-shadow:0 1px 3px rgba(0,0,0,.8);margin:0 0 18px}
+/* the sepia lifts once you've chosen home */
+#main img{filter:sepia(.3) saturate(.85)}
+body.home #main img{filter:none}
+body.home #wrap{background:#fcf3df}
 @media (min-width:600px){
   .t-air{flex-direction:row}
   .t-air .tmain{flex:1}
@@ -319,7 +330,7 @@ function renderFooter(){
     (REVISIT ? ' &middot; <a href="#cancel">Cancel my booking</a>' : '')+'</p>'+
     '<p>Best viewed in Netscape Navigator 4 at 800&times;600. Last updated 14 March 1999.</p>'+
     '<p><i>Otherwhere Travel Co. is a work of fiction. No real bookings, no payments, and nothing leaves your device.</i></p>'+
-    '<p>You are visitor <span class="counter">'+(REVISIT?'000002':'000001')+'</span></p>';
+    '<p>You are visitor <span class="counter">'+(REVISIT && !S.home ? '000002' : '000001')+'</span></p>';
   $foot.innerHTML = h;
 }
 
@@ -971,12 +982,23 @@ function barcode(){
   var w = [1,3,1,2,1,1,3,2,1,2,1,3,1,1,2,3,1,2,1,1,3,1,2,1,2,1,1,3,2,1,1,2,3,1,1,2,1,3,1,2];
   return '<div class="barcode">'+w.map(function(x,i){ return '<i style="width:'+x+'px;'+(i%2?'background:transparent':'')+'"></i>'; }).join('')+'</div>';
 }
-function ticketHTML(id){
+// Plain-text pass fields, shared by the HTML ticket and the shareable PNG.
+function passData(id){
   var p = PASS[id], v = V();
-  var party = {solo:'1 ADULT', partner:'2 ADULTS', family:'FAMILY', friend:'2 ADULTS'}[v.party];
-  var date = {seventeen:'THE SUMMER YOU WERE 17', house:'SCHOOL HOLIDAYS', changed:'THE YEAR BEFORE', now:'THIS YEAR (AS REQUESTED)'}[v.era];
-  var carry = {discman:'1&times; DISCMAN', key:'1&times; SPARE KEY', letter:'1&times; LETTER (UNPOSTED)', none:'NIL'}[v.keepsake];
-  var ret = S.extend ? 'OPEN (EXTENDED)' : {weekend:'MONDAY', fortnight:'OPEN, 14 DAYS', open:'OPEN', home:'CONFIRMED &#10003;'}[v.stay];
+  var rows = [
+    ['SERVICE',p.service],
+    ['DATE',{seventeen:'THE SUMMER YOU WERE 17', house:'SCHOOL HOLIDAYS', changed:'THE YEAR BEFORE', now:'THIS YEAR (AS REQUESTED)'}[v.era]],
+    ['CLASS',v.fare],
+    ['SEAT',p.seat], [p.gate[0],p.gate[1]], ['BOARDING','WHEN YOU\'RE READY'],
+    ['PARTY',{solo:'1 ADULT', partner:'2 ADULTS', family:'FAMILY', friend:'2 ADULTS'}[v.party]],
+    ['CARRY-ON',{discman:'1\u00d7 DISCMAN', key:'1\u00d7 SPARE KEY', letter:'1\u00d7 LETTER (UNPOSTED)', none:'NIL'}[v.keepsake]],
+    ['RETURN',S.extend ? 'OPEN (EXTENDED)' : {weekend:'MONDAY', fortnight:'OPEN, 14 DAYS', open:'OPEN', home:'CONFIRMED \u2713'}[v.stay]]];
+  if (v.self) rows.push(['ALSO TRAVELLING','1 (KNOWN TO PASSENGER)']);
+  rows.push(['FARE','PREPAID (THIRD PARTY)']);
+  return {p:p, rows:rows, stamp:v.anchor ? 'HOME HELD FOR YOU' : '', name:(S.name || 'TRAVELLER').toUpperCase()};
+}
+function ticketHTML(id){
+  var t = passData(id), p = t.p;
   var name = S.name || '';
   var head = '<div class="thead">OTHERWHERE TRAVEL CO.<span>'+p.service+'</span></div>';
   var h = '<div class="ticket t-'+p.style+'" id="ticket">'+
@@ -984,14 +1006,10 @@ function ticketHTML(id){
     '<div class="tmain">'+head+
       '<div class="route">'+f('FROM','HERE')+'<span class="arrow">&#9656;</span>'+f('TO',p.to)+'</div>'+
       '<div class="tf">'+
-        '<div class="f wide"><small>PASSENGER</small><input class="pname" id="pname" maxlength="24" placeholder="TRAVELLER" value="'+esc(name)+'" aria-label="Passenger name" autocomplete="off"><b class="pprint" id="pprint">'+esc((name||'TRAVELLER').toUpperCase())+'</b></div>'+
-        f('SERVICE',p.service)+f('DATE',date)+f('CLASS',v.fare)+
-        f('SEAT',p.seat)+f(p.gate[0],p.gate[1])+f('BOARDING','WHEN YOU\'RE READY')+
-        f('PARTY',party)+f('CARRY-ON',carry)+f('RETURN',ret)+
-        (v.self ? f('ALSO TRAVELLING','1 (KNOWN TO PASSENGER)') : '')+
-        f('FARE','PREPAID (THIRD PARTY)')+
+        '<div class="f wide"><small>PASSENGER</small><input class="pname" id="pname" maxlength="24" placeholder="TRAVELLER" value="'+esc(name)+'" aria-label="Passenger name" autocomplete="off"><b class="pprint" id="pprint">'+esc(t.name)+'</b></div>'+
+        t.rows.map(function(r){ return f(r[0], esc(r[1])); }).join('')+
       '</div>'+
-      (v.anchor ? '<div class="stamp">HOME HELD FOR YOU</div>' : '')+
+      (t.stamp ? '<div class="stamp">'+t.stamp+'</div>' : '')+
       '<div class="tnote">'+p.note+'</div>'+
     '</div>'+
     '<div class="tstub">'+
@@ -1013,8 +1031,8 @@ function renderBooked(){
       'You\'ve booked a short stay in a life you didn\'t choose. Every Otherwhere journey is a return journey, and the way home is always open. While you\'re away, your own life will be held for you exactly as you left it: the washing on the line, the people who\'d notice. Most travellers tell us it looks different when they get back. Better lit.'+
     '</div></div>'+
     '<div class="flatlay">'+img('pass-flatlay.jpg','','r32')+ticketHTML(S.dest)+'</div>'+
-    '<div class="endbtns"><button class="btn big" id="print">Print boarding pass</button><br>'+
-      '<a class="linkbtn" href="#home-again">Or stay home this time</a></div>';
+    '<div class="endbtns"><button class="btn big" id="share">Share boarding pass &#9656;</button><br>'+
+      '<button class="btn" id="stayhome">Or stay home this time &#9656;</button></div>';
   $main.innerHTML = h;
   var input = document.getElementById('pname');
   input.addEventListener('input', function(){
@@ -1022,24 +1040,178 @@ function renderBooked(){
     S.name = n; lsSet();
     document.getElementById('stubname').textContent = (n || 'TRAVELLER').toUpperCase();
     document.getElementById('pprint').textContent = (n || 'TRAVELLER').toUpperCase();
+    clearTimeout(pngTimer); pngTimer = setTimeout(preparePNG, 300);
   });
-  document.getElementById('print').addEventListener('click', function(){ window.print(); });
+  preparePNG();
+  document.getElementById('share').addEventListener('click', shareTicket);
+  document.getElementById('stayhome').addEventListener('click', function(){ location.hash = '#home-again'; });
+}
+
+/* ---------- Share boarding pass ---------- */
+// Phone: share sheet with a PNG of the ticket. No file sharing: download the PNG. Desktop: print.
+// The PNG is drawn ahead of time so the share call stays inside the tap (Safari insists).
+var pngBlob = null, pngTimer = null, pngJob = 0;
+function isDesktop(){ return !!(window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches); }
+function shareTicket(){
+  if (isDesktop()){ window.print(); return; }
+  if (!pngBlob){ preparePNG(function(){ if (pngBlob) downloadPNG(pngBlob); else window.print(); }); return; }
+  var file = null;
+  try { file = new File([pngBlob], 'otherwhere-boarding-pass.png', {type:'image/png'}); } catch(e){}
+  if (file && navigator.canShare && navigator.share && navigator.canShare({files:[file]})){
+    navigator.share({files:[file], title:'Otherwhere Travel Co.'}).catch(function(e){
+      if (!e || e.name !== 'AbortError') downloadPNG(pngBlob);
+    });
+  } else downloadPNG(pngBlob);
+}
+function downloadPNG(blob){
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = 'otherwhere-boarding-pass.png';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+}
+function preparePNG(done){
+  if (!S.booked || !PASS[S.dest]) return;
+  var job = ++pngJob, bg = new Image();
+  var finish = function(useBg){
+    if (job !== pngJob) return;
+    var c = drawTicketCanvas(S.dest, useBg ? bg : null);
+    try {
+      c.toBlob(function(b){ if (job === pngJob){ pngBlob = b; if (done) done(); } }, 'image/png');
+    } catch(e){
+      if (useBg) finish(false); else if (done) done(); // tainted canvas (e.g. opened from file://)
+    }
+  };
+  bg.onload = function(){ finish(true); };
+  bg.onerror = function(){ finish(false); };
+  bg.src = 'img/pass-flatlay.jpg';
+}
+var TSTYLE = {
+  air:{w:600, cols:3, bg:'#ffffff', ink:'#1c2a33', font:'Verdana, Geneva, sans-serif', stub:'#eef4f3', dash:'#9aa9b0'},
+  bus:{w:330, cols:2, bg:'#f2ecd9', ink:'#2a3a2a', font:'"Courier New", Courier, monospace', stub:'#f2ecd9', dash:'#6f6a55', border:'#c8bd9a'},
+  rail:{w:420, cols:2, bg:'#e9d9a6', ink:'#1b1b1b', font:'Georgia, "Times New Roman", serif', stub:'#e9d9a6', dash:'#1b1b1b', border:'#1b1b1b', bar:'#9c2f25'}
+};
+function wrapText(ctx, text, maxW){
+  var words = String(text).split(' '), lines = [], line = '';
+  words.forEach(function(w){
+    var t = line ? line+' '+w : w;
+    if (line && ctx.measureText(t).width > maxW){ lines.push(line); line = w; } else line = t;
+  });
+  if (line) lines.push(line);
+  return lines;
+}
+function drawTicketCanvas(id, bgImg){
+  var t = passData(id), p = t.p, st = TSTYLE[p.style], K = 2, M = 28;
+  var W = st.w, left = p.style === 'rail' ? 14 : 0, PAD = 12, x0 = left + PAD, inner = W - left - PAD*2;
+  var T = document.createElement('canvas'); T.width = W*K; T.height = 1800*K;
+  var c = T.getContext('2d'); c.scale(K, K); c.textBaseline = 'top'; c.fillStyle = st.ink;
+  var F = function(px, bold, italic){ c.font = (italic ? 'italic ' : '')+(bold ? 'bold ' : '')+px+'px '+st.font; };
+  var center = p.style !== 'air', y = 0, marks = {};
+  var txt = function(s, x, yy, align){ c.textAlign = align || 'left'; c.fillText(s, x, yy); };
+
+  // header
+  if (p.style === 'air'){
+    c.fillStyle = '#1e6b6b'; c.fillRect(0, 0, W, 30); c.fillStyle = '#fff';
+    c.font = '15px Georgia, serif'; txt('OTHERWHERE TRAVEL CO.', PAD, 8);
+    F(11); txt(p.service, W-PAD, 10, 'right'); c.fillStyle = st.ink; y = 42;
+  } else if (p.style === 'bus'){
+    c.fillStyle = '#5b5446';
+    for (var i = 0; i < 5; i++){ c.beginPath(); c.arc(x0+inner*(i+.5)/5, 10, 4.5, 0, Math.PI*2); c.fill(); }
+    c.fillStyle = st.ink; F(13, true); txt('OTHERWHERE TRAVEL CO.', W/2, 24, 'center');
+    c.fillStyle = '#1e6b4b'; F(26, true); txt(p.service, W/2, 42, 'center'); c.fillStyle = st.ink;
+    y = 76; marks.rule = y; y += 10;
+  } else {
+    F(14); txt('OTHERWHERE TRAVEL CO.', left + (W-left)/2, 12, 'center');
+    F(12); txt(p.service, left + (W-left)/2, 32, 'center');
+    y = 50; marks.rule = y; y += 10;
+  }
+  if (marks.rule !== undefined){
+    c.strokeStyle = st.dash; c.lineWidth = 1; if (p.style === 'bus') c.setLineDash([4,3]);
+    c.beginPath(); c.moveTo(x0, marks.rule); c.lineTo(x0+inner, marks.rule); c.stroke(); c.setLineDash([]);
+  }
+  // one field: small label, bold wrapped value; returns height
+  var field = function(label, val, x, yy, w, size, draw){
+    F(8); if (draw){ c.globalAlpha = .75; txt(label, x, yy); c.globalAlpha = 1; }
+    F(size || 11, true); var lines = wrapText(c, val, w), lh = (size || 11)*1.25;
+    if (draw) lines.forEach(function(l, k){ txt(l, x, yy+11+k*lh); });
+    return 11 + lines.length*lh;
+  };
+  // route
+  var half = (inner-24)/2;
+  var hR = Math.max(field('FROM','HERE',x0,y,half,14,false), field('TO',p.to,x0+half+24,y,half,14,false));
+  field('FROM','HERE',x0,y,half,14,true); F(18); txt('\u25b8', x0+half+5, y+10); field('TO',p.to,x0+half+24,y,half,14,true);
+  y += hR + 10;
+  // grid
+  var cells = [['PASSENGER', t.name, true]].concat(t.rows), cw = (inner-(st.cols-1)*10)/st.cols, col = 0, rowH = 0;
+  cells.forEach(function(cell){
+    if (cell[2]){ y += field(cell[0], cell[1], x0, y, inner, 12, true) + 6; return; }
+    var hh = field(cell[0], cell[1], x0+col*(cw+10), y, cw, 11, true);
+    rowH = Math.max(rowH, hh);
+    if (++col === st.cols){ col = 0; y += rowH + 6; rowH = 0; }
+  });
+  if (col) y += rowH + 6;
+  if (t.stamp){
+    c.save(); c.translate(x0+8, y+14); c.rotate(-6*Math.PI/180);
+    c.font = 'bold 12px "Courier New", Courier, monospace'; var sw = c.measureText(t.stamp).width + 14;
+    c.strokeStyle = '#b3332a'; c.lineWidth = 2; c.strokeRect(0, -10, sw, 20); c.fillStyle = '#b3332a'; txt(t.stamp, 7, -6);
+    c.restore(); c.fillStyle = st.ink; y += 34;
+  }
+  F(10, false, true); wrapText(c, p.note, inner).forEach(function(l){ txt(l, x0, y); y += 13; });
+  y += 10;
+  var stubTop = y; y += 10;
+  // stub
+  var sx = x0;
+  [['PASSENGER', t.name], ['SERVICE', p.service], ['SEAT', p.seat]].forEach(function(r){ y += field(r[0], r[1], sx, y, inner, 10, true) + 4; });
+  if (p.style === 'air'){
+    var bw = [1,3,1,2,1,1,3,2,1,2,1,3,1,1,2,3,1,2,1,1,3,1,2,1,2,1,1,3,2,1,1,2,3,1,1,2,1,3,1,2], bx = sx;
+    c.fillStyle = '#111'; bw.forEach(function(w2, k){ if (!(k%2)) c.fillRect(bx, y+2, w2*1.5, 26); bx += w2*1.5; }); c.fillStyle = st.ink; y += 34;
+  }
+  F(10, false, true); wrapText(c, 'Keep this stub. You\'ll want it on the way back.', inner).forEach(function(l){ txt(l, sx, y); y += 13; });
+  var H = Math.ceil(y + 10);
+
+  // compose: flat-lay (or beige), shadow, paper, ticket, edges
+  var out = document.createElement('canvas'); out.width = (W+M*2)*K; out.height = (H+M*2)*K;
+  var o = out.getContext('2d'); o.scale(K, K);
+  o.fillStyle = '#ece2cb'; o.fillRect(0, 0, W+M*2, H+M*2);
+  if (bgImg && bgImg.naturalWidth){
+    var cw2 = W+M*2, ch2 = H+M*2, r = Math.max(cw2/bgImg.naturalWidth, ch2/bgImg.naturalHeight);
+    var iw = bgImg.naturalWidth*r, ih = bgImg.naturalHeight*r;
+    o.drawImage(bgImg, (cw2-iw)/2, (ch2-ih)/2, iw, ih);
+  }
+  o.fillStyle = 'rgba(0,0,0,.35)'; o.fillRect(M+3, M+4, W, H);
+  o.fillStyle = st.bg; o.fillRect(M, M, W, H);
+  o.fillStyle = st.stub; o.fillRect(M+left, M+stubTop, W-left, H-stubTop);
+  if (st.bar){ o.fillStyle = st.bar; o.fillRect(M, M, left, H); }
+  o.drawImage(T, 0, 0, W*K, H*K, M, M, W, H);
+  o.strokeStyle = st.dash; o.lineWidth = p.style === 'rail' ? 1 : 2; o.setLineDash([6,4]);
+  var inset = p.style === 'rail' ? 4 : 0;
+  o.beginPath(); o.moveTo(M+left, M+stubTop); o.lineTo(M+W-inset, M+stubTop); o.stroke(); o.setLineDash([]);
+  if (st.border){
+    o.strokeStyle = st.border;
+    if (p.style === 'rail'){ o.lineWidth = 1; o.strokeRect(M+.5, M+.5, W-1, H-1); o.strokeRect(M+3.5, M+3.5, W-7, H-7); }
+    else { o.lineWidth = 1; o.strokeRect(M+.5, M+.5, W-1, H-1); }
+  }
+  return out;
 }
 
 /* ---------- ending: "Or stay home this time" ---------- */
+// One line at a time over the postcards, the screen dimming slightly. Then home, a shade warmer.
 function renderHomeAgain(){
   var v = V();
-  var lines = ['Of course. We\'ll let them know.',
-    'Good choice. Between you and us, it\'s our most popular destination.',
-    v.anchor ? 'You asked to come home afterwards. You\'re already here.' : 'Welcome home. You\'re luckier than you think.'];
-  $main.innerHTML = '<div class="ending">'+img('ending-postcards.jpg','')+'<div class="pad lines" id="lines" aria-live="polite"></div></div>';
-  var box = document.getElementById('lines'), i = 0;
+  var lines = ['Of course. We\'ll let them know.'];
+  if (S.insurance === 'premium' || S.extend) lines.push('Your stand-in will be disappointed. They\'ll manage.');
+  lines.push('Good choice. Between you and us, it\'s our most popular destination.');
+  lines.push(v.anchor ? 'You asked to come home afterwards. You\'re already here.' : 'Welcome home. You\'re luckier than you think.');
+  S.home = 1; lsSet();
+  $main.innerHTML = '<div class="ending" id="ending">'+img('ending-postcards.jpg','')+'<div class="dim"></div><div class="lines" id="lines" aria-live="polite"></div></div>';
+  var box = document.getElementById('lines'), ending = document.getElementById('ending'), i = 0;
+  setTimeout(function(){ ending.classList.add('dimmed'); }, 50);
   (function next(){
     setTimeout(function(){
       if (!document.body.contains(box)) return;
       var p = document.createElement('p'); p.textContent = lines[i++]; box.appendChild(p);
       if (i < lines.length) next();
-    }, i === 0 ? 1600 : 2200);
+      else setTimeout(function(){ if (document.body.contains(box)) location.hash = '#home'; }, 3800);
+    }, i === 0 ? 1400 : 2400);
   })();
 }
 
@@ -1107,6 +1279,7 @@ function route(){
     default: renderHome();
   }
   renderFooter();
+  document.body.classList.toggle('home', !!S.home);
 }
 window.addEventListener('hashchange', route);
 route();
