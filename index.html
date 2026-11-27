@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Otherwhere Travel Co.</title>
+<meta name="description" content="Otherwhere Travel Co. Est. 1987. Further than you'd think.">
+<style>
+:root{
+  --bg:#d8ceb6; --paper:#f7f1e3; --box:#fbf7ec; --beige:#ece2cb; --beige-d:#ddd0b1;
+  --teal:#1e6b6b; --teal-d:#134a4a; --teal-l:#cfe1dc; --rule:#b8a985; --ink:#2a2a26;
+  --grey:#7b7465; --link:#1b4f86; --red:#b3332a;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:12px/1.5 Verdana,Geneva,Tahoma,sans-serif}
+#wrap{max-width:760px;margin:0 auto;background:var(--paper);border-left:1px solid var(--rule);border-right:1px solid var(--rule);min-height:100vh}
+h1,h2,h3,.serif{font-family:Georgia,"Times New Roman",Times,serif;font-weight:normal;color:var(--teal-d)}
+h1{font-size:24px;line-height:1.2;margin:10px 0 6px}
+h2{font-size:17px;margin:0 0 6px}
+h3{font-size:14px;margin:0 0 4px}
+p{margin:0 0 8px}
+a{color:var(--link)}
+a:visited{color:#5b3f7a}
+img{display:block;max-width:100%}
+.small{font-size:10px}
+.grey{color:var(--grey)}
+.center{text-align:center}
+
+/* masthead */
+#mast{border-bottom:3px double var(--teal);background:var(--beige);padding:8px 10px 6px}
+#mast a{text-decoration:none;color:inherit}
+.logo{font-family:Georgia,"Times New Roman",serif;font-size:21px;letter-spacing:2px;color:var(--teal-d);line-height:1.1}
+.strap{font-size:10px;color:var(--grey);margin-top:2px}
+#navbar{background:var(--teal);color:#fff;font-size:10px;padding:3px 10px;letter-spacing:1px;text-transform:uppercase}
+#navbar a{color:#fff;text-decoration:none}
+#navbar a:hover{text-decoration:underline}
+
+/* layout pieces */
+.pad{padding:8px 10px}
+.box{border:1px solid var(--rule);background:var(--box);margin:10px}
+.box>.bh{background:var(--teal);color:#fff;font-family:Georgia,"Times New Roman",serif;font-size:14px;padding:3px 7px;border-bottom:1px solid var(--teal-d)}
+.box>.bb{padding:8px}
+.cols{display:table;width:100%;border-collapse:collapse}
+.cols>div{display:table-cell;vertical-align:top}
+ul.ticks{margin:0;padding:0 0 0 16px}
+ul.ticks li{margin:0 0 3px}
+hr.rule{border:0;border-top:1px solid var(--rule);margin:10px}
+
+/* buttons */
+.btn{display:inline-block;font:bold 12px Verdana,Geneva,sans-serif;color:var(--teal-d);background:var(--beige);border:2px outset #f3ecda;padding:5px 12px;cursor:pointer;text-decoration:none;border-radius:0}
+.btn:active{border-style:inset}
+a.btn:visited{color:var(--teal-d)}
+.btn.big{font-size:13px;padding:7px 14px;background:#e9dcb9}
+.btn[disabled]{color:var(--grey);cursor:default}
+.linkbtn{background:none;border:0;padding:0;font:inherit;color:var(--link);text-decoration:underline;cursor:pointer}
+
+/* image placeholders */
+.ph{position:relative;background:var(--beige);border:1px solid var(--rule)}
+.ph img{width:100%;height:auto}
+.ph.missing{aspect-ratio:4/3}
+.ph.missing.r32{aspect-ratio:3/2}
+.ph.missing img{display:none}
+.ph.missing::after{content:attr(data-f);position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;font-size:10px;color:#9a917e;font-family:Verdana,sans-serif}
+.cap{font-size:10px;color:var(--grey);font-style:italic;margin:3px 0 0}
+
+/* homepage */
+.hero h1{margin-top:8px}
+.welcome{font-family:Georgia,"Times New Roman",serif;font-style:italic;color:var(--teal);font-size:13px;margin:8px 0 0}
+.special{border-top:1px dotted var(--rule);padding:7px 0;display:table;width:100%}
+.special:first-child{border-top:0;padding-top:0}
+.special>div{display:table-cell;vertical-align:top}
+.special .thumb{width:96px;padding-right:8px}
+.special .price{color:var(--red);font-weight:bold}
+.stars{color:#b8860b;letter-spacing:1px}
+.review{font-family:Georgia,"Times New Roman",serif;font-size:14px;font-style:italic}
+.office{float:right;width:42%;margin:0 0 6px 8px}
+
+/* footer */
+#foot{border-top:3px double var(--teal);background:var(--beige);padding:10px;font-size:10px;color:var(--grey);text-align:center;margin-top:14px}
+#foot .links a,#foot .links span{color:var(--link)}
+#foot .links span{text-decoration:underline;cursor:default}
+#foot p{margin:0 0 6px}
+.counter{display:inline-block;font-family:"Courier New",Courier,monospace;background:#111;color:#7cfc7c;padding:1px 4px;letter-spacing:2px;border:1px inset #777;font-size:11px}
+
+@media (min-width:600px){
+  body{font-size:12px}
+  h1{font-size:28px}
+  .special .thumb{width:140px}
+}
+</style>
+</head>
+<body>
+<div id="wrap">
+  <div id="mast">
+    <a href="#home">
+      <div class="logo">OTHERWHERE TRAVEL CO.</div>
+      <div class="strap">Est. 1987 &middot; <i>Further than you'd think.</i></div>
+    </a>
+  </div>
+  <div id="navbar"><a href="#home">Home</a> &nbsp;|&nbsp; <a href="#quiz">Find your perfect destination</a></div>
+  <div id="main"></div>
+  <div id="foot"></div>
+</div>
+
+<script>
+(function(){
+'use strict';
+
+/* ---------- state (localStorage only) ---------- */
+var KEY = 'otherwhere-v1';
+function lsGet(){ try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch(e){ return {}; } }
+function lsSet(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} }
+function ssGet(k){ try { return sessionStorage.getItem(k); } catch(e){ return null; } }
+function ssSet(k,v){ try { sessionStorage.setItem(k,v); } catch(e){} }
+
+function isoDate(d){ return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2); }
+
+var S = lsGet();
+if (!S.firstVisit){ S.firstVisit = isoDate(new Date()); lsSet(); }
+// A revisit is any new browser session after a booking was made.
+var REVISIT = !!S.booked && ssGet('ow-booked') !== '1';
+
+/* ---------- helpers ---------- */
+var $main = document.getElementById('main');
+var $foot = document.getElementById('foot');
+function esc(s){ return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+// Image with a beige placeholder showing the filename if the file is missing.
+function img(file, alt, cls, id){
+  return '<div class="ph '+(cls||'')+'" data-f="'+file+'"'+(id?' id="'+id+'"':'')+'>'+
+    '<img src="img/'+file+'" alt="'+esc(alt||'')+'" onerror="this.parentNode.classList.add(\'missing\')" onload="this.parentNode.classList.remove(\'missing\')">'+
+    '</div>';
+}
+// Instant image swap (no crossfade).
+function swapImg(wrap, file){
+  if (!wrap) return;
+  wrap.setAttribute('data-f', file);
+  wrap.querySelector('img').src = 'img/'+file;
+}
+
+/* ---------- footer ---------- */
+function renderFooter(){
+  var h = '<p class="links">&copy; 1999 Otherwhere Travel Co. Pty Ltd &middot; Licensed Travel Agent No. 2TA 0017 &middot; '+
+    // TODO: Privacy, Terms & Conditions and Contact Us have no copy in LORE.md, so they are inert.
+    '<span>Privacy</span> &middot; <span>Terms &amp; Conditions</span> &middot; <span>Contact Us</span> &middot; <a href="#lost">Lost Property</a>'+
+    (REVISIT ? ' &middot; <a href="#cancel">Cancel my booking</a>' : '')+'</p>'+
+    '<p>Best viewed in Netscape Navigator 4 at 800&times;600. Last updated 14 March 1999.</p>'+
+    '<p><i>Otherwhere Travel Co. is a work of fiction. No real bookings, no payments, and nothing leaves your device.</i></p>'+
+    '<p>You are visitor <span class="counter">'+(REVISIT?'000002':'000001')+'</span></p>';
+  $foot.innerHTML = h;
+}
+
+/* ---------- homepage ---------- */
+function renderHome(){
+  var welcome = '';
+  if (REVISIT){
+    welcome = '<p class="welcome">'+(S.name ? 'Welcome back, '+esc(S.name)+'. Room 17 has been kept as you left it.' : 'Welcome back, traveller.')+'</p>';
+  }
+  var reviewHref = S.quizDone ? '#'+S.dest+'/review' : '#quiz/review';
+  var h =
+  '<div class="hero">'+
+    img('home-hero.jpg','A quiet coastal town at golden hour') +
+    '<div class="pad">'+ welcome +
+      '<h1>The holiday you\'ve been meaning to take.</h1>'+
+      '<p>Hand-picked escapes for the discerning Australian traveller. Now you can book online in minutes &mdash; no need to visit our office!</p>'+
+      '<p><a class="btn big" href="#quiz">Find your perfect destination &#9656;</a></p>'+
+    '</div>'+
+  '</div>'+
+
+  '<div class="box"><div class="bh">Why book with Otherwhere?</div><div class="bb">'+
+    '<div class="office">'+img('home-office.jpg','Our office')+'</div>'+
+    '<ul class="ticks">'+
+      '<li>Friendly, personal service since 1987</li>'+
+      '<li>Secure online booking with 128-bit encryption</li>'+
+      '<li>Every itinerary tailored to you. And we do mean <i>you</i>.</li>'+
+      '<li>No hidden fees. Ever.</li>'+
+    '</ul><div style="clear:both"></div>'+
+  '</div></div>'+
+
+  '<div class="box"><div class="bh">This month\'s specials</div><div class="bb">'+
+    special('sum','esm-header.jpg','The Endless Summer','Coastal getaway. Long days, short queues.','From $299 pp twin share.')+
+    special('nbh','nbh-header.jpg','The Neighbourhood','Suburban charm with a homely touch. Perfect for families.','From $189 pp.')+
+    special('stn','stn-header.jpg','The Last Station','A heritage rail experience for the reflective traveller.','From $349 pp.')+
+  '</div></div>'+
+
+  '<div class="box"><div class="bh">Guest reviews</div><div class="bb">'+
+    '<p><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span> <span class="review">&ldquo;Sometimes I think about the version of me who&hellip;&rdquo;</span> <a href="'+reviewHref+'"><i>Read full review &#9656;</i></a></p>'+
+    '<p class="grey">&mdash; Guest no. 0017 &middot; Reviewed 14 January 1999</p>'+
+  '</div></div>'+
+
+  '<div class="box"><div class="bh">Meet our team</div><div class="bb">'+
+    '<p>Every one of our consultants has travelled with us personally, so they know exactly where you\'re coming from.</p>'+
+    img(REVISIT ? 'team-b.jpg' : 'team-a.jpg','Our head office team')+
+    '<p class="cap">Our head office team, Christmas 1998. (Margaret is the one waving.)'+
+      (REVISIT ? ' Welcome to our newest consultant, no. 0017, who starts soon.' : '')+'</p>'+
+  '</div></div>';
+  $main.innerHTML = h;
+}
+function special(id, file, name, line, price){
+  return '<div class="special"><div class="thumb"><a href="#'+id+'">'+img(file,name)+'</a></div>'+
+    '<div><h3><a href="#'+id+'">'+name+'</a></h3><p>'+line+' <span class="price">'+price+'</span></p></div></div>';
+}
+
+/* ---------- router ---------- */
+function route(){
+  var hash = (location.hash || '#home').slice(1);
+  var parts = hash.split('/');
+  var page = parts[0] || 'home';
+  switch(page){
+    default: renderHome();
+  }
+  renderFooter();
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange', route);
+route();
+
+})();
+</script>
+</body>
+</html>
