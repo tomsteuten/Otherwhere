@@ -254,6 +254,12 @@ ol.terms li{margin:0 0 5px}
 dl.faq dt{font-weight:bold;color:var(--teal-d);margin:8px 0 2px}
 dl.faq dd{margin:0 0 4px 14px}
 
+.gbe{border-top:1px dotted var(--rule);padding:7px 0}
+.gbe:first-child{border-top:0;padding-top:0}
+.gbe .gbm{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:13px;margin:0}
+.gbe .sig{margin:2px 0 0;font-size:11px}
+.gbreply{margin:6px 0 0 16px;padding-left:8px;border-left:2px solid var(--teal);font-size:11px;color:var(--teal-d)}
+
 /* lost property */
 table.reg{width:100%;border-collapse:collapse;font-size:11px;background:#fff}
 table.reg th,table.reg td{border:1px solid var(--rule);padding:5px 6px;text-align:left;vertical-align:top}
@@ -340,6 +346,7 @@ function renderFooter(){
   var h = '<p class="links">&copy; '+yr+' Otherwhere Travel Co. Pty Ltd &middot; Licensed Travel Agent No. 2TA 0017 &middot; '+
     '<a href="#privacy">Privacy</a> &middot; <a href="#terms">Terms &amp; Conditions</a> &middot; <a href="#contact">Contact Us</a> &middot; <a href="#faq">FAQ</a> &middot; <a href="#lost">Lost Property</a>'+
     (REVISIT ? ' &middot; <a href="#cancel">Cancel my booking</a>' : '')+'</p>'+
+    '<p><a href="#guestbook">Sign our Guestbook!</a></p>'+
     '<p>Best viewed in Netscape Navigator 4 at 800&times;600. Last updated 14 March '+yr+'.</p>'+
     '<p><i>Otherwhere Travel Co. is a work of fiction. No real bookings, no payments, and nothing leaves your device.</i></p>'+
     '<p>You are visitor <span class="counter">'+(REVISIT && !S.home ? '000002' : '000001')+'</span></p>'+
@@ -1346,6 +1353,47 @@ function renderContact(){
 }
 
 
+/* ---------- Guestbook ---------- */
+// The one thing typed on this site that is kept (localStorage only).
+var GUESTBOOK = [
+  ['Can whoever\'s living at my place please water the ferns.','Trev, Townsville, 1/3/99'],
+  ['Came home. House smelled different. Better, I think.','K., 28/2/99'],
+  ['Great site!! Booked the Summer one. Back next week. Probably.','Shazza, Hervey Bay, 3/2/99'],
+  ['The rail one made me ring my brother. First time in years. Thanks Otherwhere.','Lyn, Bundaberg, 22/1/99'],
+  ['Does anyone know if Room 17 is available for long stays? Asking for a friend.','(no name), 17/1/99'],
+  ['Met myself at the kiosk. We get on really well.','Dave R., Mackay, 9/12/98']];
+function gbEntry(msg, sig, extra){
+  return '<div class="gbe"><p class="gbm">&ldquo;'+esc(msg)+'&rdquo;</p><p class="sig grey">&mdash; '+esc(sig)+'</p>'+(extra || '')+'</div>';
+}
+function renderGuestbook(){
+  var g = S.guestbook, h = '<div class="pad"><h1>Sign our Guestbook!</h1>';
+  if (!g){
+    // TODO: LORE.md gives no label for the sign button; "Sign" is used.
+    h += '<div class="box" style="margin:0 0 10px"><div class="bb">'+
+      '<div class="fld"><label for="g-name">Name</label><input id="g-name" maxlength="40" autocomplete="off"></div>'+
+      '<div class="fld"><label for="g-msg">Message</label><textarea id="g-msg" maxlength="240" autocomplete="off"></textarea></div>'+
+      '<button class="btn" id="g-sign">Sign &#9656;</button></div></div>';
+  }
+  h += '<div class="box" style="margin:0"><div class="bb">';
+  if (g){
+    // On a later visit, someone has replied.
+    var reply = ssGet('ow-gb') === '1' ? '' : '<p class="gbreply">Thanks for coming. We kept your seat warm. &mdash; 0017</p>';
+    h += gbEntry(g.msg, (g.name || '(no name)')+', '+g.date, reply);
+  }
+  h += GUESTBOOK.map(function(e){ return gbEntry(e[0], e[1]); }).join('')+'</div></div></div>';
+  $main.innerHTML = h;
+  var sign = document.getElementById('g-sign');
+  if (sign) sign.addEventListener('click', function(){
+    var msg = document.getElementById('g-msg').value.replace(/\s+/g,' ').trim();
+    if (!msg){ document.getElementById('g-msg').focus(); return; }
+    var d = new Date();
+    S.guestbook = {name: document.getElementById('g-name').value.replace(/\s+/g,' ').trim(), msg: msg, date: d.getDate()+'/'+(d.getMonth()+1)+'/99'};
+    lsSet(); ssSet('ow-gb','1');
+    renderGuestbook();
+  });
+}
+
+
 /* ---------- Lost Property ---------- */
 function renderLost(){
   var rows = [
@@ -1409,6 +1457,7 @@ function route(){
     case 'faq': renderFAQ(); break;
     case 'privacy': renderPrivacy(); break;
     case 'contact': renderContact(); break;
+    case 'guestbook': renderGuestbook(); break;
     case 'cancel': cancelBooking(); break;
     case 'quiz': quizPicks = []; renderQuiz(parts[1] === 'review'); break;
     default: renderHome();
