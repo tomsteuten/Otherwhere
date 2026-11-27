@@ -248,6 +248,12 @@ body.home #wrap{background:#fcf3df}
   .ticket .f b.pprint{display:block}
 }
 
+/* footer pages */
+ol.terms{margin:0;padding-left:24px;font-size:11px}
+ol.terms li{margin:0 0 5px}
+dl.faq dt{font-weight:bold;color:var(--teal-d);margin:8px 0 2px}
+dl.faq dd{margin:0 0 4px 14px}
+
 /* lost property */
 table.reg{width:100%;border-collapse:collapse;font-size:11px;background:#fff}
 table.reg th,table.reg td{border:1px solid var(--rule);padding:5px 6px;text-align:left;vertical-align:top}
@@ -264,8 +270,7 @@ table.reg td{position:relative}
 
 /* footer */
 #foot{border-top:3px double var(--teal);background:var(--beige);padding:10px;font-size:10px;color:var(--grey);text-align:center;margin-top:14px}
-#foot .links a,#foot .links span{color:var(--link)}
-#foot .links span{text-decoration:underline;cursor:default}
+#foot .links a{color:var(--link)}
 #foot p{margin:0 0 6px}
 .counter{display:inline-block;font-family:"Courier New",Courier,monospace;background:#111;color:#7cfc7c;padding:1px 4px;letter-spacing:2px;border:1px inset #777;font-size:11px}
 
@@ -333,8 +338,7 @@ function usersOnline(){ return S.home ? 1 : (S.quizDone || quizPicks.length >= 4
 function renderFooter(){
   var yr = S.driftYear || 1999;
   var h = '<p class="links">&copy; '+yr+' Otherwhere Travel Co. Pty Ltd &middot; Licensed Travel Agent No. 2TA 0017 &middot; '+
-    // TODO: Privacy, Terms & Conditions and Contact Us have no copy in LORE.md, so they are inert.
-    '<span>Privacy</span> &middot; <span>Terms &amp; Conditions</span> &middot; <span>Contact Us</span> &middot; <a href="#lost">Lost Property</a>'+
+    '<a href="#privacy">Privacy</a> &middot; <a href="#terms">Terms &amp; Conditions</a> &middot; <a href="#contact">Contact Us</a> &middot; <a href="#faq">FAQ</a> &middot; <a href="#lost">Lost Property</a>'+
     (REVISIT ? ' &middot; <a href="#cancel">Cancel my booking</a>' : '')+'</p>'+
     '<p>Best viewed in Netscape Navigator 4 at 800&times;600. Last updated 14 March '+yr+'.</p>'+
     '<p><i>Otherwhere Travel Co. is a work of fiction. No real bookings, no payments, and nothing leaves your device.</i></p>'+
@@ -1285,6 +1289,63 @@ function renderHomeAgain(){
 }
 
 
+/* ---------- footer pages (LORE.md section 9, deep end level 1) ---------- */
+var TERMS = [
+  'These terms apply to all bookings made through Otherwhere Travel Co. Pty Ltd ("the Agency").',
+  'Prices are in Australian dollars and include GST where applicable.',
+  'A booking is confirmed when the traveller receives a boarding pass.',
+  'The Agency acts as agent only for accommodation and transport providers.',
+  'Travellers must carry valid identification. Identification will be checked against the traveller you were.',
+  'Luggage is limited to one item of sentimental value.',
+  'The Agency is not liable for weather, delays or d\u00e9j\u00e0 vu.',
+  'Travellers may meet people they know, and people they were. Please be polite to both.',
+  'Return travel is guaranteed. The Agency cannot guarantee the traveller will want to use it.',
+  'While a traveller is away, their life at home may be maintained by an approved stand-in.',
+  'Stand-ins are vetted, briefed, and of identical height.',
+  'Stand-ins may not alter the traveller\'s relationships, finances or haircut without written consent.',
+  'Stand-ins must vacate the traveller\'s life on the traveller\'s return. Most do so cheerfully.',
+  'Bookings may be paid for by a third party. The traveller is not entitled to know who.',
+  'Extended stays are complimentary. The Agency is under no obligation to remind travellers they have one.',
+  'These terms were last updated in 1999 and will be updated again later.',
+  'If you have read this far, you are the kind of traveller who comes home. Thank you.'];
+var FAQ = [
+  ['Can I visit more than one destination?','Yes, though most travellers find one is plenty.'],
+  ['Will I remember my holiday?','Most travellers remember the feeling. Some remember a song.'],
+  ['Can I bring my family?','Your family will be there. They may be slightly different. Everyone is lovely.'],
+  ['What happens to my life while I\'m away?','It\'s held exactly as you left it. Premium cover includes a stand-in.'],
+  ['Who are the stand-ins?','Former travellers, mostly. They\'re very good with names.'],
+  ['Why is the visitor counter broken?','It isn\'t.'],
+  ['How do I contact my consultant?','You already know them.'],
+  ['What\'s your most popular destination?','Home. It always has been.']];
+function renderTerms(){
+  $main.innerHTML = '<div class="pad"><h1>Terms &amp; Conditions</h1><ol class="terms">'+
+    TERMS.map(function(t){ return '<li>'+esc(t)+'</li>'; }).join('')+'</ol></div>';
+}
+function renderFAQ(){
+  $main.innerHTML = '<div class="pad"><h1>FAQ</h1><dl class="faq">'+
+    FAQ.map(function(q){ return '<dt>'+esc(q[0])+'</dt><dd>'+esc(q[1])+'</dd>'; }).join('')+'</dl></div>';
+}
+function renderPrivacy(){
+  $main.innerHTML = '<div class="pad"><h1>Privacy</h1><p>We collect nothing. Everything we know about you, you told us, or we already knew.</p></div>';
+}
+// Nothing here is sent anywhere.
+function renderContact(){
+  $main.innerHTML = '<div class="pad"><h1>Contact Us</h1>'+
+    '<div class="box" style="margin:0 0 10px"><div class="bb">'+
+      '<div class="fld"><label for="c-name">Name</label><input id="c-name" autocomplete="off"></div>'+
+      '<div class="fld"><label for="c-msg">Message</label><textarea id="c-msg" autocomplete="off"></textarea></div>'+
+      '<button class="btn" id="c-send">Send &#9656;</button>'+
+      '<div id="c-reply" aria-live="polite" style="margin-top:8px"></div>'+
+    '</div></div>'+
+    '<p class="small grey">Office hours: 9&ndash;5, Monday to Friday, 1999.</p></div>';
+  var reply = document.getElementById('c-reply');
+  document.getElementById('c-send').addEventListener('click', function(){
+    reply.innerHTML = '<p>Thank you. A consultant will be in touch.</p>';
+    setTimeout(function(){ if (document.body.contains(reply)) reply.innerHTML += '<p class="soft">We received your message yesterday.</p>'; }, 1000);
+  });
+}
+
+
 /* ---------- Lost Property ---------- */
 function renderLost(){
   var rows = [
@@ -1344,6 +1405,10 @@ function route(){
     case 'booked': renderBooked(); break;
     case 'home-again': renderHomeAgain(); break;
     case 'lost': renderLost(); break;
+    case 'terms': renderTerms(); break;
+    case 'faq': renderFAQ(); break;
+    case 'privacy': renderPrivacy(); break;
+    case 'contact': renderContact(); break;
     case 'cancel': cancelBooking(); break;
     case 'quiz': quizPicks = []; renderQuiz(parts[1] === 'review'); break;
     default: renderHome();
