@@ -86,6 +86,26 @@ a.btn:visited{color:var(--teal-d)}
 .quiz .ans b{position:absolute;left:8px;top:8px;color:var(--teal);font-family:Georgia,serif}
 .note{border:1px solid var(--rule);background:#fff5d6;padding:6px 8px;margin:0 0 10px;font-size:11px}
 
+/* destination pages */
+.results{background:var(--teal-l);border-bottom:1px solid var(--rule);padding:6px 10px;font-family:Georgia,"Times New Roman",serif;color:var(--teal-d);font-size:13px}
+.results p{margin:0}
+.results p+p{font-size:12px;font-style:italic;margin-top:3px}
+.dest .sub{font-family:Georgia,"Times New Roman",serif;font-style:italic;color:var(--grey);font-size:14px;margin:0 0 8px}
+.hl ol{margin:6px 0 0;padding-left:20px}
+.hl li{margin:0 0 5px}
+.hl .pic{margin-bottom:6px}
+.testi{border-top:1px dotted var(--rule);padding:8px 0}
+.testi:first-child{border-top:0;padding-top:0}
+.testi q{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:13px;quotes:"\201C" "\201D"}
+.testi .sig{color:var(--grey);margin:3px 0 0}
+.fine{font-size:10px;line-height:1.45;color:#5d574b}
+.fine .pic{float:right;width:38%;margin:0 0 4px 8px}
+.upsell{border:1px dashed var(--teal);background:#fff;margin:10px;padding:7px 8px;font-size:11px}
+.upsell label{display:block;cursor:pointer;padding-left:22px;position:relative}
+.upsell input{position:absolute;left:0;top:0;margin:1px 0 0;width:15px;height:15px;accent-color:var(--teal)}
+.booknow{margin:10px;text-align:center}
+.booknow .btn{min-width:60%}
+
 /* footer */
 #foot{border-top:3px double var(--teal);background:var(--beige);padding:10px;font-size:10px;color:var(--grey);text-align:center;margin-top:14px}
 #foot .links a,#foot .links span{color:var(--link)}
@@ -323,17 +343,173 @@ function finishQuiz(fromReview){
   location.hash = '#'+r.dest+(fromReview ? '/review' : '');
 }
 
+
+/* ---------- destination pages (LORE.md section 5) ---------- */
+function V(){ return S.quizDone && S.vars ? S.vars : DEFAULTS; }
+
+var PARTY_LINE = {
+  solo:'Solo travellers: someone will still be up when you get in.',
+  partner:'Your partner will be introduced around as if they\'ve always been here.',
+  family:'Family bookings sleep everyone you\'ve ever counted as family.',
+  friend:'Your mate\'s bike is already on the lawn.'};
+var OPENER_END = {overseas:'never got on the plane.', band:'put the guitar down.', person:'never rang back.', hometown:'left town.', none:'didn\'t need a holiday.'};
+
+var DEST = {
+  sum:{
+    code:'ESM', name:'The Endless Summer', header:'esm-header.jpg', hlPic:'esm-pool.jpg',
+    sub:'The sun sets eventually. Just not today.',
+    intro:function(v){ return 'A small coastal town where the milk bar still does a mixed lolly bag for twenty cents and the afternoons last as long as you need them to. '+
+      {seventeen:'Return to the summer you were seventeen, at 1998 prices.', house:'Spend the holidays the way you did before the house was sold.',
+       changed:'Enjoy one last summer before everything changed.', now:'Finally take this summer, the one you\'ve been too busy to have.'}[v.era]+
+      ' Your towel is already on the sand. Someone has saved you a spot.'; },
+    hl:function(v){ return [
+      '<b>Golden hour, all day.</b> Our sun reaches the horizon at about 7:40pm, then thinks better of it.',
+      '<b>1998 prices, guaranteed.</b> Chips $2. Bus fare 80c. Petrol: please don\'t ask.',
+      {discman:'Bring your Discman. The batteries last the whole trip and the CD never skips.', key:'Bring your key. Every screen door in town will open for it.',
+       letter:'Bring your letter. The postbox outside the newsagent still takes 45c stamps.', none:'Travel light. Thongs and towel provided.'}[v.keepsake]]; },
+    t1:['Lovely spot. The bloke at the kiosk looked so familiar I asked if we\'d met. He said, \'Not yet.\'','Kerry, Toowoomba'],
+    t2:{overseas:'I went, and every January I still come back here for the jetty and the chips. I\'d love to know what the one who stayed did with all that time at home.',
+        band:'I didn\'t. I play the pub on the Esplanade every Friday, and Mum still comes. I wonder what the sensible one built instead. Something good, I reckon.',
+        person:'I rang. We meet at the kiosk at four, every day. I hope the other one found someone who saves them a spot.',
+        hometown:'I stayed, and here it\'s the last day of the school holidays, every day. I wonder what the city taught them. Probably how to park.',
+        none:'Lucky thing. I hear they\'re doing fine. Better than fine, actually.'},
+    sig:'Guest, Room 17', selfSig:'Room 17',
+    fine:function(v){ return 'Prices quoted in 1998 Australian dollars. Sunscreen recommended; ageing not included. Guests may experience mild d&eacute;j&agrave; vu, particularly near jukeboxes. The sun does not set, so please don\'t ask staff when it will. '+
+      PARTY_LINE[v.party]+' Otherwhere accepts no responsibility for guests meeting themselves on the foreshore. Please be kind; you were doing your best. Return transfers depart daily. Most guests take one eventually. Fares may be settled by a third party on the traveller\'s behalf.'; },
+    upsell:['Yes, extend my stay (complimentary).','The sun\'s in no hurry, and neither are we.']
+  },
+  nbh:{
+    code:'NBH', name:'The Neighbourhood', header:'nbh-header.jpg', hlPic:'room-a.jpg', finePic:'nbh-window.jpg',
+    sub:'Familiar streets. Friendly faces. Your room is ready.',
+    intro:function(v){ return 'Some trips are about seeing something new. This one is about being seen. Stroll leafy streets where the neighbours wave from their driveways, the sprinklers tick over at five, and '+
+      {song:'someone two doors down is humming a song you can\'t quite place', recipe:'something\'s in the oven that you\'d know anywhere',
+       ticket:'the bus driver says your name like he\'s said it a thousand times', photo:'the street looks exactly like a photo you haven\'t taken yet'}[v.souvenir]+
+      '. Everyone here remembers you. Some of them remember you better than you do.'; },
+    hl:function(v){ return [
+      '<b>Your room, prepared.</b> Bed made, window open, the desk lamp already warm.',
+      '<b>Nothing has moved.</b> Not the corner shop, not the bloke at number 9, not the tree you fell out of.',
+      {key:'Your key still works. It always did.', discman:'Your Discman is on the bedside table, where you left it.',
+       letter:'A reply to your letter is waiting on the hall table.', none:'Come as you are. Everything you need is still in the cupboard.'}[v.keepsake]]; },
+    t1:['Mrs Adeyemi next door had a casserole on the bench before I\'d put my bag down. I\'ve never met her. She\'s known me since I was four.','Graham, Ipswich'],
+    t2:{overseas:'I went, came back years later, and bought a place two streets from Mum. I\'d love to see what the one who never left has done with the old place.',
+        band:'Mine\'s in the soundproofed garage; we rehearse Thursdays. I hope the other one still sings in the car.',
+        person:'We got the house on the corner in the end. The porch light\'s always on. I hope theirs is too.',
+        hometown:'I stayed. Same street, same school run, different decade. I\'d give a lot to hear what their life sounds like.',
+        none:'Honestly? Same. Tell them I said hello.'},
+    sig:'Resident, No. 17', selfSig:'No. 17',
+    fine:function(v){ return 'Accommodation is a single-storey brick-and-tile residence, approx. 1.2km from the shops. Guests may find their height marked on the laundry doorframe. Please don\'t correct the neighbours if they use a nickname you haven\'t heard in years; it upsets them. '+
+      PARTY_LINE[v.party]+' Your room has been prepared as you left it, not as you remember it. Some guests find this confronting. Otherwhere cannot guarantee which year the kitchen calendar will show. Dinner is at six. Fares may be settled by a third party on the traveller\'s behalf.'; },
+    upsell:['Yes, extend my stay (complimentary).','Your room is yours as long as you like. Dinner\'s at six, breakfast\'s at seven.']
+  },
+  stn:{
+    code:'LST', name:'The Last Station', header:'stn-header.jpg', hlPic:'stn-waiting.jpg',
+    sub:'For travellers who feel they got off at the wrong stop.',
+    intro:function(v){ return 'Not every journey goes to plan. Somewhere back there was a junction, and you took the line you took. The Last Station is a quiet heritage terminus where every line meets, with comfortable waiting rooms, a decent tea trolley, and onward connections to '+
+      {overseas:'the city you nearly moved to', band:'the stage you talked yourself out of', person:'the person you didn\'t call back',
+       hometown:'the town you never left', none:'anywhere you fancy, no obligation'}[v.road]+'.'; },
+    hl:function(v){ return [
+      '<b>Every departure, every platform.</b> Our board lists services to anywhere you might have been.',
+      '<b>Unhurried connections.</b> Trains leave when you\'re ready. Missed services are rescheduled at no charge.',
+      {letter:'Our postbox delivers to any address, in any year. Your letter will arrive.', key:'Lockers available. Your key fits number 17.',
+       discman:'Quiet carriage. Bring your Discman; the scenery has a soundtrack.', none:'Travelling light? Smart. Luggage on this line gets heavy.'}[v.keepsake]]; },
+    t1:['The stationmaster told me he used to be a traveller himself. Missed his connection in 1994 and liked the place too much to leave. Lovely fellow.','Sunita, Logan'],
+    t2:{overseas:'I took the London train. Flat in Islington, rain on the windows, a job I love. I write to them sometimes. They never write back, which is fair; they\'re busy living it.',
+        band:'I took the gig. Six years in a van that smelled of hot chips. Wouldn\'t trade it. I suspect they wouldn\'t trade theirs either.',
+        person:'I rang. Twenty-odd years, and we still argue about whose turn it is to call. I hope they\'re loved. I think they are.',
+        hometown:'I got off one stop early and never got back on. Small town, big sky. I hear the city\'s been good to them.',
+        none:'I envy them a bit, if I\'m honest. Not everyone needs another line.'},
+    sig:'Passenger, Seat 17A', selfSig:'Seat 17',
+    fine:function(v){ return 'Onward connections are subject to availability and to who you were at the time. Otherwhere does not guarantee the line you didn\'t take was better, only that it was there. Platform announcements may use your childhood name. Timeline changes may incur a small administration fee. '+
+      {weekend:'Long-weekend fares include a return seat, already booked.', fortnight:'Weekly passes may be extended at the ticket window.',
+       open:'Open tickets stay valid until you\'ve seen what you came to see.', home:'Your return ticket has been printed first, as requested.'}[v.stay]+
+      ' The train home leaves from Platform 1 and has never once been late. Some guests choose to stay on at the other end. They send postcards, and they seem happy. They always ask after you. Fares may be settled by a third party on the traveller\'s behalf.'; },
+    upsell:['Yes, keep my ticket open (complimentary).','Trains home run daily, whenever you\'re ready.']
+  }
+};
+
+function gadgetHTML(id){ return ''; }   // filled in by the gadgets section
+function initGadget(id){}
+function postcardHTML(id){ return ''; } // filled in by the revisit section
+
+function renderDest(id, toReview){
+  var d = DEST[id], v = V();
+  var h = '<div class="dest">';
+  if (S.quizDone && S.dest === id){
+    h += '<div class="results"><p>We\'ve found your perfect destination.</p>'+
+      (v.sceptic ? '<p>You said this year is fine. We believe you. We\'ve found somewhere close by anyway.</p>' : '')+'</div>';
+  }
+  h += img(d.header, d.name) +
+    '<div class="pad"><h1>'+d.name+'</h1><p class="sub">'+d.sub+'</p><p>'+d.intro(v)+'</p></div>';
+
+  var hls = d.hl(v);
+  h += '<div class="box hl"><div class="bh">Highlights</div><div class="bb">'+
+    '<div class="pic">'+img(d.hlPic, '', '', id==='nbh' ? 'room' : null)+'</div>'+
+    '<ol>'+hls.map(function(x){ return '<li>'+x+'</li>'; }).join('')+'</ol></div></div>';
+
+  h += gadgetHTML(id);
+  h += postcardHTML(id);
+
+  var sig = v.self ? 'You\'d recognise me. '+d.selfSig : d.sig;
+  h += '<div class="box"><div class="bh">Guest reviews</div><div class="bb">'+
+    '<div class="testi"><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><br><q>'+d.t1[0]+'</q><p class="sig">&mdash; '+d.t1[1]+'</p></div>'+
+    '<div class="testi" id="t2"><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span> <span class="grey">Guest no. 0017 &middot; Reviewed 14 January 1999</span><br>'+
+      '<q>Sometimes I think about the version of me who '+OPENER_END[v.road]+' '+d.t2[v.road]+'</q><p class="sig">&mdash; '+sig+'</p></div>'+
+  '</div></div>';
+
+  h += '<div class="box"><div class="bh">Fine print</div><div class="bb fine">'+
+    (d.finePic ? '<div class="pic">'+img(d.finePic,'')+'</div>' : '')+
+    d.fine(v)+'<div style="clear:both"></div></div></div>';
+
+  h += '<div class="upsell"><label><input type="checkbox" id="upsell" checked> <b>'+d.upsell[0]+'</b> '+d.upsell[1]+'</label></div>'+
+    '<div class="booknow"><button class="btn big" id="book">Book Now</button></div>';
+  h += '</div>';
+  $main.innerHTML = h;
+
+  document.getElementById('book').addEventListener('click', function(){
+    if (!S.quizDone){ location.hash = '#quiz'; return; }
+    bookNow(id, document.getElementById('upsell').checked);
+  });
+  if (id === 'nbh') initRoomSwap(v.keepsake);
+  initGadget(id);
+  if (toReview){
+    var t2 = document.getElementById('t2');
+    setTimeout(function(){ t2.scrollIntoView(); }, 0);
+  }
+}
+
+// Bedroom: room-a until highlight 1 has been seen, scrolled away and come back.
+// The swap happens while it is out of view, so it is simply different on return.
+function initRoomSwap(keepsake){
+  var wrap = document.getElementById('room');
+  if (!wrap || !('IntersectionObserver' in window)) return;
+  var seen = false;
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (e.isIntersecting) seen = true;
+      else if (seen){ swapImg(wrap, 'room-b-'+keepsake+'.jpg'); io.disconnect(); }
+    });
+  });
+  io.observe(wrap);
+}
+
+function bookNow(id, extended){
+  S.booked = true; S.dest = id; S.extended = !!extended; S.keepsake = V().keepsake;
+  lsSet(); ssSet('ow-booked','1');
+  location.hash = '#booked';
+}
+
 /* ---------- router ---------- */
 function route(){
   var hash = (location.hash || '#home').slice(1);
   var parts = hash.split('/');
   var page = parts[0] || 'home';
+  window.scrollTo(0,0);
   switch(page){
+    case 'sum': case 'nbh': case 'stn': renderDest(page, parts[1] === 'review'); break;
     case 'quiz': quizPicks = []; renderQuiz(parts[1] === 'review'); break;
     default: renderHome();
   }
   renderFooter();
-  window.scrollTo(0,0);
 }
 window.addEventListener('hashchange', route);
 route();
